@@ -19,3 +19,17 @@ a.card[target="_blank"]::after, a.peek[target="_blank"]::after, a.brand[target="
 @media(max-width:720px){
   .row dd a, .sec-note a, .privacy a, .foot-hint a, p.sec-note a, .wrap p a, .wrap li a, .small-limits a{padding:13px 0}
 }
+
+/* 하는 것 / 안 하는 것 (2026-11-29) — 상태색(노랑·빨강) 상자 대신 아이콘과 제목으로 구분한다.
+   색은 진짜 상태(오류·경고·완료)에만 쓴다. 본체 후보 R-037. */
+.ds-scope { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--sp-4); }
+.ds-scope-item { min-width: 0; padding: var(--sp-5) var(--sp-6); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-lg); }
+.ds-scope-item h3 { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-3);
+  font-size: var(--fs-subhead); font-weight: var(--fw-bold); line-height: var(--lh-tight); color: var(--text-primary); }
+.ds-scope-item h3 i { font-size: 20px; color: var(--accent-strong); }
+.ds-scope-item ul { margin: 0; padding-left: 18px; font-size: var(--fs-body); line-height: 1.9; color: var(--text-secondary); }
+.ds-scope-item li { max-width: none; }
+.ds-scope-item.is-dont { background: var(--surface-sunken); border-color: var(--border); }
+.ds-scope-item.is-dont h3, .ds-scope-item.is-dont h3 i { color: var(--text-secondary); }
+

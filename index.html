@@ -245,12 +245,6 @@ pre.vba .c{color:#7ee2b8}
   .rr .c{padding-bottom:14px;font-size:14px;color:var(--ink3)}
 }
 
-.scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.sc{border-radius:10px;padding:18px 20px;min-width:0}
-.sc h3{font:600 15px/1 var(--sans);margin-bottom:12px}
-.sc ul{margin:0;padding-left:17px;font-size:15px;line-height:1.9;color:var(--ink2)}
-.sc.m{background:var(--warn-soft)} .sc.m h3{color:var(--warn)}
-.sc.n{background:var(--no-soft)} .sc.n h3{color:var(--no)}
 
 .contact.maker p{max-width:46em}
 .contact{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:26px 25px}
@@ -450,11 +444,11 @@ a.job:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <section>
   <h2>안쪽 일을 맡기고 싶으시다면</h2>
   <p class="lead">무엇이 어디에 있는지 적어 두는 것부터 해요. 되풀이되는 일은 자동으로, 그 뒤로는 매달 굴려요.</p>
-  <div class="scope">
-    <div class="sc m"><h3>맡는 일</h3>
+  <div class="ds-scope">
+    <div class="ds-scope-item"><h3><i class="ti ti-check" aria-hidden="true"></i>맡는 일</h3>
       <ul><li>시스템·계정·맡긴 업체·반복 업무를 한 장으로 정리</li><li>되풀이되는 일의 자동화 (검산, 정기 보고, 안내 메일)</li>
         <li>업체에 무엇을 요청할지 정리하고 결과 확인</li><li>매달 최신으로 유지</li></ul></div>
-    <div class="sc n"><h3>맡지 않는 일</h3>
+    <div class="ds-scope-item is-dont"><h3><i class="ti ti-minus" aria-hidden="true"></i>맡지 않는 일</h3>
       <ul><li>인사·급여·세무</li><li>남이 만든 시스템의 장애를 직접 고치기</li>
         <li>비밀번호를 받아 보관하기</li></ul></div>
   </div>
