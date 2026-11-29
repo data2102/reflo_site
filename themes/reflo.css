@@ -1,0 +1,11 @@
+/* ============================================================
+   여백 DS 테마 — reflo (리플로 사업자 사이트)
+   tokens.css 다음에 불러온다. 뼈대(간격·모서리·글자 단계·접근성)는 그대로, 얼굴만 바꾼다.
+   바꾸는 것: 글꼴 → Pretendard (숫자·영문이 한글과 잘 어울림. SIL OFL 1.1)
+   색은 여백 기본(파랑)을 그대로 쓴다.
+   ============================================================ */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+:root {
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+}

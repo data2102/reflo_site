@@ -5,8 +5,8 @@
    그 다음 값은 var(--이름) 으로 참조.  절대 하드코딩 색을 쓰지 말 것.
    ============================================================ */
 
-/* ---- 폰트 (Pretendard: 단정하고 숫자·영문이 한글과 잘 어울림. SIL OFL 1.1, 무료) — 2026-11-28 Noto Sans KR 에서 바꿈 ---- */
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+/* ---- 폰트 (Noto Sans KR: 부드럽고 인간적, 무료) ---- */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap");
 
 :root {
   /* ===== 색: 브랜드 / 행동 (파랑은 "누를 수 있는 것"에만) ===== */
@@ -17,13 +17,13 @@
   --on-accent:         #ffffff;   /* 파란 버튼 위 글자 */
 
   /* 따뜻한 포인트(개인 도구/기억비서용 보조 액센트, 선택) */
-  --warm:              #a8522f;   /* 2026-11-27 글자·흰 글자 바탕 모두 대비 4.5 넘게 (전: #c96f4c 3.6) */
+  --warm:              #a8522f;   /* 글자·흰 글자 바탕 모두 4.5 넘게 (R-010, 전: #c96f4c) */
   --warm-bg:           #faece7;
 
   /* ===== 색: 텍스트 (무채색으로 조용히) ===== */
   --text-primary:      #191f28;   /* 본문/제목 */
   --text-secondary:    #4e5968;   /* 보조 설명 */
-  --text-tertiary:     #5f6a78;   /* 힌트/메타/캡션 — 2026-11-27 대비 4.5 넘게 (전: #8b95a1 3.0) */
+  --text-tertiary:     #5f6a78;   /* 힌트/메타/캡션 — 문장에 써도 4.5 넘게 (R-009, 전: #8b95a1) */
   --text-disabled:     #b0b8c1;
 
   /* ===== 색: 표면 / 배경 ===== */
@@ -48,7 +48,7 @@
   --danger-strong:     #c0261e;
 
   /* ===== 타이포 ===== */
-  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+  --font-sans: "Noto Sans KR", "Pretendard", -apple-system, "Malgun Gothic", "맑은 고딕", sans-serif;
   --font-mono: "JetBrains Mono", "D2Coding", Consolas, monospace;
 
   --fs-display:  30px;  /* 화면당 주인공 숫자 하나 */
@@ -167,24 +167,13 @@
 
 :focus-visible { outline: none; box-shadow: var(--shadow-focus); }
 
-/* 줄바꿈 다듬기 (2026-11-27, Impeccable 품질 규칙): 제목은 줄 길이를 고르게, 글은 마지막 줄에 한 낱말만 남지 않게 */
-h1, h2, h3 { text-wrap: balance; word-break: keep-all; }  /* 한국어는 낱말 중간에서 끊지 않게 */
+/* ---- 한글 줄바꿈 기본값 (R-014) ----
+   제목은 줄 길이를 고르게, 본문은 마지막 줄에 한 낱말만 남지 않게. 낱말 중간에서는 끊지 않는다. */
+h1, h2, h3 { text-wrap: balance; word-break: keep-all; }
 p, li { text-wrap: pretty; word-break: keep-all; }
+body { overflow-wrap: break-word; }   /* 긴 영어 낱말·주소가 화면 밖으로 넘치지 않게 */
 
-/* 읽기·누르기 바닥 (2026-11-27 UX 점검, Impeccable 품질 규칙)
-   · 줄 길이: 한글 본문은 한 줄 45자 안팎까지
-   · 휴대폰에서 누르는 것은 높이 40px 넘게 */
-footer p, .privacy, .sec-note, .ds-mkt-lead, .limits li { max-width: 46em; margin-left: auto; margin-right: auto; }
-@media (max-width: 720px) {
-  .navback, .toplink, .ds-chip, .linkbtn { min-height: 40px; display: inline-flex; align-items: center; }
-  .ds-chip { height: 40px; }
-}
-
-/* 작은 마무리 (2026-11-27, orr.design 「디자이너가 만든 것처럼 바꾸는 작은 팁」에서)
-   · 글자를 끌어 고를 때 나오는 색을 우리 파랑으로
-   · 긴 영어 낱말·주소가 화면 밖으로 넘치지 않게 */
+/* ---- 작은 마무리 (R-016) ---- */
 ::selection { background: var(--accent-strong); color: var(--on-accent); }
-body { overflow-wrap: break-word; }
-
-/* 밖으로 나가는 글 링크에만 ↗ (새 창으로 열린다는 표시). 타일·카드·버튼은 뺀다. 2026-11-27 */
-a[target="_blank"]:not(.ds-tile):not(.card):not(.ds-btn-pill):not(.peek):not(.brand)::after { content: "\00a0↗"; font-size: .9em; }
+/* 새 창으로 열리는 글 링크에만 ↗. 버튼·타일·카드처럼 덩어리로 누르는 것은 뺀다. 빼고 싶은 링크엔 class="no-ext". */
+a[target="_blank"]:not(.no-ext):not(.ds-btn):not(.ds-btn-pill):not(.ds-tile):not(.ds-nav-item):not(.ds-hub-shot)::after { content: "\00a0↗"; font-size: .9em; }

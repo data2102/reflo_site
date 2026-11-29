@@ -1,0 +1,21 @@
+/* 리플로 사이트 전용 — 여백 디자인 시스템 본체(tokens.css · marketing.css)에 아직 없는 것만 둔다.
+   불러오는 순서: tokens.css → themes/reflo.css → marketing.css → site.css → (도구 쪽) tools/tools.css
+   tokens.css · marketing.css · themes/reflo.css 는 본체(github.com/data2102/design-system)에서 받은 그대로 두고 여기서 고치지 않는다. */
+
+/* 읽기·누르기 바닥 (디자인 시스템 5절)
+   · 줄 길이: 한글 본문은 한 줄 45자 안팎까지
+   · 휴대폰에서 누르는 것은 높이 40px 넘게 */
+footer p, .privacy, .sec-note, .ds-mkt-lead, .limits li { max-width: 46em; margin-left: auto; margin-right: auto; }
+@media (max-width: 720px) {
+  .navback, .toplink, .ds-hub-chip, .linkbtn { min-height: 40px; display: inline-flex; align-items: center; }
+  .ds-hub-chip { height: 40px; }
+}
+
+/* 바깥 링크 ↗ 를 붙이지 않는 것: 카드·미리보기·로고처럼 덩어리로 누르는 것 */
+/* 본체 규칙이 :not() 여섯 개로 우선순위가 높아 !important 로 누른다 */
+a.card[target="_blank"]::after, a.peek[target="_blank"]::after, a.brand[target="_blank"]::after { content: none !important; }
+
+/* 휴대폰: 문장 안 링크도 누르는 높이 40px. 줄 사이는 그대로 두고 누르는 자리만 넓힌다 (2026-11-28) */
+@media(max-width:720px){
+  .row dd a, .sec-note a, .privacy a, .foot-hint a, p.sec-note a, .wrap p a, .wrap li a, .small-limits a{padding:13px 0}
+}
