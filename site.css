@@ -33,3 +33,9 @@ a.card[target="_blank"]::after, a.peek[target="_blank"]::after, a.brand[target="
 .ds-scope-item.is-dont { background: var(--surface-sunken); border-color: var(--border); }
 .ds-scope-item.is-dont h3, .ds-scope-item.is-dont h3 i { color: var(--text-secondary); }
 
+/* 제목 정렬 (2026-11-29)
+   · 머리(h1)와 마무리 띠는 가운데. 그 사이 섹션 제목은 그 쪽의 본문을 따른다 — 본문이 왼쪽이면 제목도 왼쪽.
+   · 긴 안내 글은 가운데 정렬하지 않는다(가운데는 두 줄 이하에만). */
+.ds-mkt-section.is-left .ds-mkt-h2, .ds-mkt-section.is-left .ds-mkt-lead { text-align: left; margin-left: 0; }
+p.sec-note, p.method { text-align: left; }
+
