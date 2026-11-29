@@ -39,3 +39,7 @@ a.card[target="_blank"]::after, a.peek[target="_blank"]::after, a.brand[target="
 .ds-mkt-section.is-left .ds-mkt-h2, .ds-mkt-section.is-left .ds-mkt-lead { text-align: left; margin-left: 0; }
 p.sec-note, p.method { text-align: left; }
 
+/* 마무리 띠 (2026-11-29) — 제목은 섹션 제목과 같은 크기(쪽의 머리 제목보다 크지 않게), 휴대폰 여백은 섹션과 같이 줄인다. 본체 후보 R-039 · R-041 */
+.ds-cta-band h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.8px; }
+@media (max-width: 640px) { .ds-cta-band { padding: 56px 20px; } }
+
