@@ -77,6 +77,35 @@
     <li><b>넣으신 파일은 받지 않아요.</b> 도구는 전부 브라우저 안에서만 돌아요.</li>
   </ul>
 
+  <h2>이 사이트의 디자인 기준</h2>
+  <div class="ds-std">
+    <ol class="ds-std-rules">
+      <li><span><b>내용이 주인공이에요.</b> 장식(물빛 바탕, 떠다니는 도형, 그림)을 넣지 않고 실제 화면과 양식을 보여 줘요.</span></li>
+      <li><span><b>파랑은 누를 수 있는 것에만 써요.</b> 한 화면에 강조는 한두 번이에요.</span></li>
+      <li><span><b>제목은 한 색이에요.</b> 한 구절만 칠하지 않고, 크기와 굵기로 강조해요.</span></li>
+      <li><span><b>움직임은 누른 것에 답할 때만 써요.</b> 올리면 떠오르기, 스크롤 따라 나타나기를 쓰지 않아요.</span></li>
+      <li><span><b>재서 확인해요.</b> 읽히는지, 눌리는지, 줄이 너무 길지 않은지를 숫자로 봐요.</span></li>
+    </ol>
+    <div class="ds-std-colors" aria-label="쓰는 색">
+      <div class="ds-std-color"><i style="background:var(--accent-strong)"></i><b>파랑 · 누르는 것</b><span>흰 바탕 대비 5.7</span></div>
+      <div class="ds-std-color"><i style="background:var(--text-primary)"></i><b>먹색 · 제목과 본문</b><span>대비 16.6</span></div>
+      <div class="ds-std-color"><i style="background:var(--text-tertiary)"></i><b>회색 · 안내 글</b><span>대비 5.5</span></div>
+      <div class="ds-std-color"><i style="background:var(--warm)"></i><b>주황 · 조심할 곳 하나</b><span>대비 5.4</span></div>
+    </div>
+    <table class="ds-std-table">
+      <thead><tr><th>재는 것</th><th>기준</th><th>지금</th></tr></thead>
+      <tbody>
+        <tr><td>글자와 바탕의 대비</td><td>4.5 넘게 (24px 넘는 큰 글자는 3)</td><td class="ok">지켜요</td></tr>
+        <tr><td>가장 작은 글씨</td><td>12px 넘게, 본문은 15px</td><td class="ok">지켜요</td></tr>
+        <tr><td>휴대폰에서 누르는 것</td><td>높이 40px 넘게</td><td class="ok">지켜요</td></tr>
+        <tr><td>본문 한 줄</td><td>한글 45자 안팎</td><td class="ok">지켜요</td></tr>
+        <tr><td>제목 차례</td><td>큰 제목부터 차례대로, 쪽마다 맨 위 제목 하나</td><td class="ok">지켜요</td></tr>
+        <tr><td>휴대폰 폭(390px)</td><td>옆으로 넘치지 않고 오류가 없을 것</td><td class="ok">지켜요</td></tr>
+      </tbody>
+    </table>
+    <p class="ds-std-note">「지금」은 11월 30일에 17쪽을 PC와 휴대폰 폭으로 재 본 결과예요. 글꼴은 Pretendard(무료), 간격은 4px 단위예요. 바꿀 때는 이 기준부터 고치고, 고친 것은 아래 기록에 적어요.</p>
+  </div>
+
   <h2>고친 기록</h2>
 
   <div class="day"><time datetime="2026-11-28">11월 28일</time><ul>
@@ -86,7 +115,9 @@
     <li><b>네이버와 구글 검색에 사이트를 등록했어요</b>두 곳에서 사이트 주인임을 확인받고, 쪽 목록(사이트맵)을 냈어요. 검색에 나오기까지는 며칠에서 몇 주가 걸려요.</li>
     <li><b>모든 쪽의 위 메뉴와 맨 아래를 하나로 맞췄어요</b>쪽마다 메뉴가 달라서 「만든 것」이나 이 관리 기록으로 가는 길이 어떤 쪽에는 없었어요. 이제 어느 쪽에서든 같은 자리에 있어요.</li>
     <li><b>개인정보 안내 쪽을 만들었어요</b>무엇을 세고 무엇을 받지 않는지 한 쪽에 적었어요. 맨 아래에서 갈 수 있어요.</li>
-    <li><b>첫 화면에 실제 화면 한 장과 진행 순서를 넣었어요</b>글만 있어서 무엇을 만드는 곳인지 바로 보이지 않았어요. 팀 업무 화면을 머리말 옆에 두고, 문의하면 어떤 순서로 진행되는지 세 단계로 적었어요. 같은 말을 되풀이하던 맨 아래 띠는 뺐어요.</li>
+    <li><b>첫 화면에 실제 화면 한 장과 진행 순서를 넣었어요</b>글만 있어서 무엇을 만드는 곳인지 바로 보이지 않았어요. 팀 업무 화면을 머리말 옆에 두고, 문의하면 어떤 순서로 진행되는지 세 단계로 적었어요. 같은 말을 되풀이하던 맨 아래 띠는 뺐어요.
+      <div class="ds-ba"><figure><img src="/img/log/1128-shot-before.webp" width="640" height="400" loading="lazy" alt="고치기 전 첫 화면. 머리말이 글로만 되어 있다"><figcaption><b>전</b>글만 있는 머리말</figcaption></figure><figure><img src="/img/log/1128-shot-after.webp" width="640" height="400" loading="lazy" alt="고친 뒤 첫 화면. 머리말 오른쪽에 팀 업무 화면 한 장이 있다"><figcaption><b>후</b>머리말 옆에 팀 업무 화면</figcaption></figure></div>
+    </li>
     <li><b>예전에 만든 쪽들을 지금 기준에 맞췄어요</b>평소에는 자주 보는 여덟 쪽만 쟀어요. 나머지 쪽까지 재 보니 작은 글씨, 흐린 색, 누르기 작은 버튼이 서른다섯 곳 나와서 다 고쳤어요. 이제는 모든 쪽을 재요.</li>
     <li><b>문장 사이의 줄표(—)를 줄였어요</b>쉼표나 마침표로 쓸 수 있는 곳 예순 군데쯤을 고쳤어요.</li>
     <li><b>양식 쪽에 파일 정보와 자주 하는 실수를 넣었어요</b>받기 전에 파일이 어떤 형식이고 언제 고쳤는지 알 수 없었어요. 양식을 쓰면서 자주 틀리는 곳 세 가지도 적었어요. 그림을 누르면 크게 보여요.</li>
@@ -96,9 +127,12 @@
   </ul></div>
 
   <div class="day"><time datetime="2026-11-27">11월 27일</time><ul>
-    <li><b>옅은 글자를 진하게 고쳤어요</b>회색 안내 글의 대비가 <span class="num">3.0</span>이라 햇빛 아래 휴대폰에서 잘 안 읽혔어요. <span class="num">5.5</span>로 올렸어요. 파란 버튼의 흰 글자는 <span class="num">3.7 → 5.7</span>, 주황 글자는 <span class="num">3.1 → 5.4</span>예요. 읽기 편한 기준은 4.5예요.</li>
+    <li><b>옅은 글자를 진하게 고쳤어요</b>회색 안내 글의 대비가 <span class="num">3.0</span>이라 햇빛 아래 휴대폰에서 잘 안 읽혔어요. <span class="num">5.5</span>로 올렸어요. 파란 버튼의 흰 글자는 <span class="num">3.7 → 5.7</span>, 주황 글자는 <span class="num">3.1 → 5.4</span>예요. 읽기 편한 기준은 4.5예요.
+    </li>
     <li><b>휴대폰에서 누르기 쉽게 키웠어요</b>위 메뉴와 갈래 버튼의 높이가 19~30px이라 손가락으로 누르기 어려웠어요. 40px 넘게 키웠어요. 12px보다 작은 글씨도 없앴어요.</li>
-    <li><b>꾸밈을 덜어 냈어요</b>제목 한 구절만 파랗게 칠한 것, 제목 위 아이콘 상자, 버튼 끝 화살표 서른세 곳, 장식용 물빛 바탕을 뺐어요. 읽을 것만 남기려고요.</li>
+    <li><b>꾸밈을 덜어 냈어요</b>제목 한 구절만 파랗게 칠한 것, 제목 위 아이콘 상자, 버튼 끝 화살표 서른세 곳, 장식용 물빛 바탕을 뺐어요. 읽을 것만 남기려고요.
+      <div class="ds-ba"><figure><img src="/img/log/1127-decor-before.webp" width="640" height="213" loading="lazy" alt="고치기 전. 제목의 「안쪽 일이 돌아가게」만 파란색이다"><figcaption><b>전</b>제목 뒷부분만 파랑</figcaption></figure><figure><img src="/img/log/1127-decor-after.webp" width="640" height="213" loading="lazy" alt="고친 뒤. 제목 전체가 같은 색이다"><figcaption><b>후</b>제목 한 색</figcaption></figure></div>
+    </li>
     <li><b>밖으로 나가는 링크에 ↗ 표시를 달았어요</b>블로그나 인스타그램처럼 다른 사이트로 가는 링크 서른다섯 곳이 새 창으로 열리게 하고, 표시를 붙였어요.</li>
     <li><b>문의 버튼의 이름을 하나로 맞췄어요</b>쪽마다 「크몽에서 문의하기」「맡기기 문의」로 달랐어요. 어디서나 「맡기기 문의」예요.</li>
     <li><b>도구 두 개를 하나로 합쳤어요</b>「내 파일 검산기」와 「3분 진단」을 「내 파일, 자동화될까」로 합쳤어요. 옛 주소는 새 쪽으로 넘어가요.</li>
@@ -106,7 +140,9 @@
   </ul></div>
 
   <div class="day"><time datetime="2026-11-26">11월 26일</time><ul>
-    <li><b>첫 화면을 찾기 쉽게 바꿨어요</b>긴 소개 대신 찾기 칸, 갈래 버튼, 타일을 뒀어요. 인스타그램에서 본 것을 바로 찾을 수 있게요.</li>
+    <li><b>첫 화면을 찾기 쉽게 바꿨어요</b>긴 소개 대신 찾기 칸, 갈래 버튼, 타일을 뒀어요. 인스타그램에서 본 것을 바로 찾을 수 있게요.
+      <div class="ds-ba"><figure><img src="/img/log/1126-hub-before.webp" width="640" height="400" loading="lazy" alt="고치기 전 첫 화면. 가운데 큰 제목과 버튼 두 개"><figcaption><b>전</b>큰 소개 글과 버튼</figcaption></figure><figure><img src="/img/log/1126-hub-after.webp" width="640" height="400" loading="lazy" alt="고친 뒤 첫 화면. 찾기 칸과 갈래 버튼, 타일 목록"><figcaption><b>후</b>찾기 칸 · 갈래 버튼 · 타일</figcaption></figure></div>
+    </li>
     <li><b>주간 업무 보고 양식과 팀 업무 화면을 올렸어요</b>양식은 엑셀로, 팀 업무 화면은 브라우저에서 돌아가요.</li>
     <li><b>마우스를 올리면 떠오르는 효과를 뺐어요</b>색 있는 그림자도 같이 뺐어요.</li>
   </ul></div>
@@ -114,7 +150,9 @@
   <div class="day"><time datetime="2026-11-25">11월 25일</time><ul>
     <li><b>주소를 refloworks.com 으로 옮겼어요</b>쓰던 곳의 무료 한도에 걸려 고친 것이 올라가지 않았어요. 주소를 사서 한도 걱정이 없는 곳으로 옮겼어요. 블로그와 인스타그램에 걸어 둔 링크도 다 새 주소로 바꿨어요.</li>
     <li><b>항상 안전한 연결(https)로 열리게 했어요</b></li>
-    <li><b>첫 화면을 절반으로 줄였어요</b>길이가 <span class="num">8,539px</span>이라 화면 열 장을 내려야 끝났어요. <span class="num">3,938px</span>로 줄이고, 예전 작업물은 「만든 것」 쪽으로 옮겼어요.</li>
+    <li><b>첫 화면을 절반으로 줄였어요</b>길이가 <span class="num">8,539px</span>이라 화면 열 장을 내려야 끝났어요. <span class="num">3,938px</span>로 줄이고, 예전 작업물은 「만든 것」 쪽으로 옮겼어요.
+      <div class="ds-ba is-length"><figure><img src="/img/log/1125-home-before.webp" width="320" height="1761" loading="lazy" alt="고치기 전 첫 화면 전체를 줄인 그림. 훨씬 길다"><figcaption><b>전</b>11월 24일</figcaption></figure><figure><img src="/img/log/1125-home-after.webp" width="320" height="808" loading="lazy" alt="고친 뒤 첫 화면 전체를 같은 배율로 줄인 그림"><figcaption><b>후</b>11월 25일</figcaption></figure></div>
+    </li>
     <li><b>눌러도 없는 칸을 뺐어요</b>「준비하고 있어요」라고만 적힌 칸들이에요.</li>
   </ul></div>
 

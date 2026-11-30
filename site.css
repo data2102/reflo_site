@@ -43,3 +43,35 @@ p.sec-note, p.method { text-align: left; }
 .ds-cta-band h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.8px; }
 @media (max-width: 640px) { .ds-cta-band { padding: 56px 20px; } }
 
+/* 전후 그림 (관리 기록, 2026-11-30) — 고친 것 아래에 「전 / 후」 두 장을 나란히. 그림은 실제 옛 배포본을 띄워 같은 자리를 찍은 것.
+   ·  .ds-ba            : 두 칸, 같은 크기
+   ·  .ds-ba.is-length  : 쪽 길이를 비교할 때 — 같은 배율로 줄여 길이 차이가 보이게 */
+.ds-ba { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin: var(--sp-3) 0 var(--sp-2); }
+.ds-ba figure { margin: 0; min-width: 0; }
+.ds-ba img { display: block; width: 100%; height: auto; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); }
+.ds-ba figcaption { margin-top: var(--sp-1); font-size: var(--fs-footnote); color: var(--text-tertiary); }
+.ds-ba figure figcaption > b { display: inline; color: var(--text-primary); font-weight: var(--fw-medium); margin-right: 4px; }
+.ds-ba.is-length { grid-template-columns: repeat(2, minmax(0, 120px)); align-items: start; }
+@media (max-width: 560px) { .ds-ba { gap: var(--sp-2); } }
+
+/* 이 사이트의 디자인 기준 (관리 기록, 2026-11-30) — 원칙 · 색 · 재는 기준을 한 덩어리로.
+   색 칸의 숫자는 흰 바탕 위 글자 대비. 「지금」 칸은 가장 최근 점검 결과. */
+.ds-std { display: grid; gap: var(--sp-4); }
+.ds-std-rules { margin: 0; padding: 0; list-style: none; counter-reset: r; display: grid; gap: var(--sp-2); }
+.ds-std-rules li { counter-increment: r; display: grid; grid-template-columns: 24px 1fr; gap: 0 var(--sp-2); font-size: var(--fs-body); line-height: 1.65; color: var(--text-secondary); }
+.ds-std-rules li::before { content: counter(r); font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--text-tertiary); padding-top: 3px; }
+.ds-std-rules b { color: var(--text-primary); font-weight: var(--fw-medium); }
+.ds-std-colors { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-2); }
+.ds-std-color { display: grid; grid-template-columns: 28px 1fr; gap: 2px var(--sp-2); align-items: center; padding: var(--sp-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.ds-std-color i { grid-row: span 2; width: 28px; height: 28px; border-radius: var(--radius-sm); }
+.ds-std-color b { font-size: var(--fs-caption); font-weight: var(--fw-medium); color: var(--text-primary); }
+.ds-std-color span { font-size: var(--fs-footnote); color: var(--text-tertiary); }
+.ds-std-table { width: 100%; word-break: keep-all; border-collapse: collapse; font-size: var(--fs-caption); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.ds-std-table th, .ds-std-table td { padding: 10px 12px; text-align: left; border-top: 1px solid var(--border); vertical-align: top; }
+.ds-std-table thead th { border-top: 0; font-weight: var(--fw-medium); color: var(--text-tertiary); background: var(--surface-sunken); }
+.ds-std-table td:first-child { color: var(--text-primary); }
+.ds-std-table td { color: var(--text-secondary); }
+.ds-std-table .ok { color: var(--success-strong); font-weight: var(--fw-medium); white-space: nowrap; }
+.ds-std-note { margin: 0; max-width: 46em; font-size: var(--fs-caption); color: var(--text-tertiary); }
+@media (max-width: 560px) { .ds-std-table th, .ds-std-table td { padding: 10px; } .ds-std-table td:first-child { width: 34%; } }
+
