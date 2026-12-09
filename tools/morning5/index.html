@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>매일 아침 보고, 이 5개만 — 내 엑셀로 뽑는 AI 문장 | 리플로</title>
-<meta name="description" content="표가 어떻게 생겼든 AI에게 이 문장을 주면 달라진 곳, 어제 숫자, 지난주 같은 요일, 많은 곳, 처리 대기를 뽑는 수식이 나와요. 확인하는 법과 예시 엑셀 포함.">
+<title>매일 아침 보고, 이 5개만 — 엑셀을 주면 같은 형식으로 써 주는 AI 문장 | 리플로</title>
+<meta name="description" content="엑셀 자료와 이 문장을 AI에 주면 달라진 곳, 어제 숫자, 지난주 같은 요일, 많은 곳, 처리 대기를 매일 같은 형식의 아침 보고로 써 줘요. 확인하는 법 포함.">
 <link rel="canonical" href="https://refloworks.com/tools/morning5/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="리플로 Reflo">
-<meta property="og:title" content="매일 아침 보고, 이 5개만 — 내 엑셀로 뽑는 AI 문장">
+<meta property="og:title" content="매일 아침 보고, 이 5개만 — 엑셀을 주면 같은 형식으로 써 주는 AI 문장">
 <meta property="og:description" content="표 전체를 훑지 않고 다섯 가지만. AI에게 붙여 넣는 문장과 확인하는 법.">
 <meta property="og:url" content="https://refloworks.com/tools/morning5/">
 <meta property="og:image" content="https://refloworks.com/og.png">
@@ -35,6 +35,10 @@
 .warnbox b{color:var(--warm)}
 .get .ds-btn-pill.ghost{background:var(--surface);color:var(--text-primary);border:1px solid var(--border-strong)}
 .five{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:var(--radius-xl);border:1px solid var(--border)}
+.out{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:18px 20px;margin-top:14px}
+.out pre{margin:0;white-space:pre-wrap;word-break:keep-all;font-family:var(--font-sans);font-size:var(--fs-body);line-height:1.75;color:var(--text-primary)}
+details.alt{margin-top:14px;border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 18px}
+details.alt summary{cursor:pointer;font-weight:var(--fw-bold);font-size:var(--fs-body)}
 </style>
 </head>
 <body>
@@ -52,26 +56,95 @@
 
   <header class="ds-hero tool-hero">
     <h1>매일 아침 보고,<br><span class="accent">이 5개만</span> 보면 됩니다</h1>
-    <p class="lead">표가 어떻게 생겼든 괜찮아요.
-      AI에게 아래 문장을 주면, 내 엑셀에 넣을 수식이 나와요.</p>
+    <p class="lead">엑셀 자료와 아래 문장을 AI에 주면,
+      매일 같은 형식의 아침 보고가 나와요.</p>
   </header>
 </div>
 
 <main class="tool">
-  <img class="five" src="/img/morning5-five.png" alt="아침 보고에서 볼 다섯 가지. 1 달라진 곳, 2 어제 숫자, 3 지난주 같은 요일, 4 많이 주문한 곳, 5 처리 대기" width="900" height="1185">
+  <h2 class="t-h2" style="margin-top:8px">이렇게 나와요</h2>
+  <div class="out"><pre>■ 아침 보고 (기준일 12월 3일 목요일)
+읽은 열: 날짜 = 주문일 / 이름 = 거래처 / 숫자 = 주문 건수(줄 수) / 상태 = 상태
+1. 달라진 곳
+- 대성유통: 22건 → 41건 (+86.4%)
+- 하늘오피스: 12건 → 19건 (+58.3%)
+- 새봄문구: 26건 → 10건 (-61.5%)
+2. 어제 숫자: 128건 (107건, +19.6%)
+3. 지난주 같은 요일: 103건, +24.3%
+4. 많은 곳: 1위 대성유통 41건 · 2위 하늘오피스 19건 · 3위 한결상사 18건
+5. 처리 대기: 7건
+검산: 이름별 합계 128 = 전체 128 (맞음)</pre></div>
+  <p class="sec-note">지어낸 예시 주문 자료를 주고 실제로 받은 답이에요. 자료가 달라도 줄 순서와 모양은 같게 나와요. 그대로 복사해서 메신저나 메일로 보고하면 돼요.</p>
 
   <h2 class="t-h2">AI에게 이 문장을 붙여 넣어요</h2>
   <ol class="steps">
     <li>아래 <b>문장 복사</b>를 눌러요.</li>
-    <li>쓰는 AI(ChatGPT, Claude 등)에 붙여 넣어요.</li>
-    <li>AI가 물으면 <b>열 이름과 지어낸 예시 3줄</b>만 알려 줘요.</li>
-    <li>받은 수식을 PC의 엑셀이나 구글 시트에 넣어요.</li>
+    <li>쓰는 AI(ChatGPT, Claude 등)에 붙여 넣고, 아래쪽 <b>「볼 숫자」 한 줄</b>만 내 자료에 맞게 고쳐요.</li>
+    <li><b>엑셀 파일을 올리거나</b> 표를 복사해서 붙여 넣어요.</li>
+    <li>받은 보고를 그대로 공유해요. 내일은 같은 대화에 새 자료만 주면 돼요.</li>
   </ol>
   <div class="get" style="margin-top:18px">
     <button type="button" class="ds-btn-pill primary" data-cp="m5" data-track="copy_morning5"><i class="ti ti-copy"></i> 문장 복사</button>
     <p class="privacy">회원가입 없음 · 이 쪽에서는 아무것도 올라가지 않아요</p>
   </div>
-  <div class="pbox"><pre id="m5">엑셀로 매일 아침 현황을 한 장에 보려고 해요. 아래 순서대로 도와주세요.
+  <div class="pbox"><pre id="m5">아래 자료로 &#x27;아침 보고&#x27;를 만들어 줘. 매일 같은 형식으로 받을 거라서, 형식은 [보고 형식]을 그대로 지켜 줘.
+
+[먼저 할 일]
+- 자료에서 ① 날짜 ② 나눠 볼 이름(거래처·매장·서비스 같은 것) ③ 세거나 더할 숫자 ④ 상태(있으면) 열을 찾아서, 보고 맨 위에 한 줄로 적어 줘. 어느 열인지 헷갈리면 정하지 말고 먼저 물어봐.
+- 볼 숫자는 맨 아래 [내 설명]에 적은 것을 써. 적지 않았고 숫자 열이 여러 개면 먼저 물어봐.
+- 한 줄이 한 건이면 줄 수를 세고, 한 줄에 건수나 금액이 적혀 있으면 그 숫자를 더해.
+
+[계산 기준]
+- 기준일: 자료의 가장 마지막 날짜 / 전날: 그 앞의, 자료가 있는 날 / 지난주: 기준일에서 7일 전
+- 달라진 곳: 전날보다 50% 넘게 늘거나 준 이름. 기준일과 전날 중 큰 쪽이 5 미만이면 빼. 없으면 &quot;없음&quot;이라고 적어.
+- 코드를 실행할 수 있으면 실행해서 계산해. 실행할 수 없어서 직접 셌다면 맨 끝에 &quot;직접 센 값이라 확인이 필요합니다&quot;라고 적어.
+- 자료에 없는 숫자나 이유는 쓰지 마. [보고 형식]에 없는 줄은 덧붙이지 마.
+
+[보고 형식]
+■ 아침 보고 (기준일 M월 D일 요일)
+읽은 열: 날짜 = ○○ / 이름 = ○○ / 숫자 = ○○ / 상태 = ○○
+1. 달라진 곳
+- 이름: 전날 값 → 기준일 값 (증감률)
+2. 어제 숫자: 기준일 값 (전날 값, 증감률)
+3. 지난주 같은 요일: 7일 전 값, 증감률
+4. 많은 곳: 1위 이름 값 · 2위 이름 값 · 3위 이름 값
+5. 처리 대기: N건 (상태 열이 없으면 &quot;해당 없음&quot;)
+검산: 이름별 합계 = 전체 값 (맞음 / 안 맞음)
+
+[내 설명]
+볼 숫자: (예: 주문 건수 / 매출액 합계 — 여기를 내 자료에 맞게 고쳐요)
+
+[자료]
+(여기에 엑셀 파일을 올리거나, 표를 복사해서 붙여 넣어요)</pre></div>
+  <p class="warnbox"><b>자료를 AI에 올리는 일이에요.</b> 거래처 이름이나 금액처럼 민감한 것은 가리거나 바꿔서 올리고, 회사에 AI 사용 규정이 있으면 그것부터 확인하세요.</p>
+
+  <h2 class="t-h2">받은 보고가 맞는지 확인하는 법</h2>
+  <ul class="miss">
+    <li><b>맨 아래 검산 줄이 「맞음」인지 봐요</b>이름별로 나눈 숫자를 다 더한 값이 전체와 같아야 해요.</li>
+    <li><b>「직접 센 값」이라는 줄이 붙었는지 봐요</b>AI가 계산 도구 없이 눈으로 센 거예요. 줄이 많으면 틀릴 수 있으니, 파일 올리기가 되는 AI에서 다시 해 보거나 숫자 하나를 직접 세어 봐요.</li>
+    <li><b>어제 숫자 하나는 직접 세어 봐요</b>원본 표에서 어제 날짜만 걸러 합계를 보고, 보고의 2번 줄과 같은지 비교해요.</li>
+  </ul>
+  <p class="sec-note">12월 10일에 모양이 다른 예시 표 세 가지(주문 목록, 날짜별 통계, 매장별 매출)를 Claude 두 가지에 줘 봤어요. 받은 보고 9건 가운데 8건은 숫자가 전부 맞았고, 1건은 합계 하나가 틀렸어요(계산 도구 없이 직접 센 경우). 파일로 주고 계산 도구를 쓰게 한 3건은 모두 맞았어요.<br>
+    다른 AI에서는 아직 시험하지 못했어요. 위 세 가지를 꼭 확인해 주세요.</p>
+
+  <h2 class="t-h2">보고에 담기는 다섯 가지</h2>
+  <img class="five" src="/img/morning5-five.png" alt="아침 보고에서 볼 다섯 가지. 1 달라진 곳, 2 어제 숫자, 3 지난주 같은 요일, 4 많이 주문한 곳, 5 처리 대기" width="900" height="1185" loading="lazy">
+  <div class="sheets">
+    <div class="sheet point"><b>1. 달라진 곳</b><span>전날보다 크게 늘거나 준 곳. 오늘 먼저 챙길 곳이에요. 2건이 4건이 돼도 두 배라서, 숫자가 작은 곳은 빼고 봐요.</span></div>
+    <div class="sheet"><b>2. 어제 숫자</b><span>전체가 전날보다 늘었는지 줄었는지.</span></div>
+    <div class="sheet"><b>3. 지난주 같은 요일</b><span>월요일은 원래 많고 금요일은 원래 적다면 전날 대비만으로는 속아요. 7일 전과도 비교해요.</span></div>
+    <div class="sheet"><b>4. 많은 곳</b><span>어제 숫자가 큰 세 곳. 전체를 움직인 곳이 어디인지 봐요.</span></div>
+    <div class="sheet"><b>5. 처리 대기</b><span>아직 끝나지 않은 건수. 오늘 끝낼 일의 양이에요.</span></div>
+  </div>
+  <p class="sec-note">1번과 2번에 걸리는 게 없으면 대개 평소와 같은 날이에요. 그래도 5번은 매일 봐요.</p>
+
+  <h2 class="t-h2">자료를 AI에 올릴 수 없다면</h2>
+  <p class="sec-note" style="margin-top:8px">회사 자료를 밖으로 내보낼 수 없을 때 쓰는 방법이 두 가지 있어요.</p>
+  <details class="alt">
+    <summary>수식만 받는 문장 (열 이름과 지어낸 예시 3줄만 알려 줘요)</summary>
+    <p class="sec-note" style="margin-top:10px">AI는 내 엑셀에 넣을 수식만 만들어 주고, 숫자는 내 엑셀이 계산해요. 결과는 보고 글이 아니라 표 한 장이에요.</p>
+    <div class="get" style="margin-top:12px"><button type="button" class="ds-btn-pill ghost" data-cp="m5f" data-track="copy_morning5_formula"><i class="ti ti-copy"></i> 수식판 문장 복사</button></div>
+    <div class="pbox"><pre id="m5f">엑셀로 매일 아침 현황을 한 장에 보려고 해요. 아래 순서대로 도와주세요.
 
 1. 먼저 제 표가 어떻게 생겼는지 물어봐 주세요: 시트 이름, 머리글이 몇 행에 있는지, 열 이름, 예시 3줄. (회사 자료 대신 지어낸 예시를 드릴게요.)
 2. 제 열 중에서 ① 날짜 ② 나눠 볼 이름(거래처·매장·서비스 같은 것) ③ 세거나 더할 숫자 ④ 상태(있으면)를 짝지어 보여 주고, 맞는지 저에게 확인받으세요. 헷갈리면 마음대로 정하지 말고 물어보세요. 한 줄이 한 건인지, 한 줄에 건수가 적혀 있는지도 확인하세요.
@@ -87,45 +160,23 @@
 4. 엑셀 2016과 구글 시트에서 모두 되는 함수만 쓰세요(FILTER, UNIQUE, LET, XLOOKUP 같은 새 함수는 쓰지 않기). 날짜에 시간이 붙어 있어도 세어지게 하고, 0으로 나누게 되면 빈칸으로 두세요. 자료 범위는 열 전체(A:A)가 아니라 머리글 다음 행부터 5000행까지로 잡으세요.
 5. 숫자를 직접 계산해서 알려 주지 말고 수식만 주세요. 모르는 것은 지어내지 말고 물어보세요.
 6. 마지막에, 보기 좋게 만드는 법을 세 줄로 알려 주세요(날짜·백분율 서식, &quot;확인&quot; 줄에 색 넣기).</pre></div>
-  <p class="warnbox"><b>회사 자료는 AI에 올리지 않아요.</b> 열 이름과 지어낸 예시만 주면 돼요. 숫자는 AI가 아니라 내 엑셀이 계산해요.</p>
-
-  <h2 class="t-h2">받은 수식이 맞는지 확인하는 법</h2>
-  <ul class="miss">
-    <li><b>검산 칸이 「일치」인지 봐요</b>이름별 숫자를 다 더한 값이 전체 숫자와 같아야 해요. 다르면 이름 목록에 빠진 곳이 있거나 글자가 달라요.</li>
-    <li><b>기준일 칸의 날짜가 맞는지 봐요</b>46000 같은 숫자로 보이면 칸 서식을 날짜로 바꾸면 돼요. 엉뚱한 날짜면 날짜 열에 글자로 들어온 값이 있는 거예요.</li>
-    <li><b>어제 숫자 하나는 직접 세어 봐요</b>원본 표에서 어제 날짜만 걸러 아래쪽 합계를 보고, 수식이 낸 숫자와 같은지 비교해요. 한 번 맞으면 다음 날부터는 믿고 써도 돼요.</li>
-  </ul>
-  <p class="sec-note">12월 9일에 모양이 다른 예시 표 세 가지(주문 목록, 날짜별 통계, 매장별 매출)로 시험했어요. Claude 두 가지가 준 수식을 표에 넣어 다시 계산했더니 아홉 번 모두 손으로 센 값과 같았어요.<br>
-    다른 AI에서는 아직 시험하지 못했어요. AI가 준 수식은 틀릴 수 있으니 위 세 가지를 꼭 확인해 주세요.</p>
-
-  <h2 class="t-h2">위에서부터 이 순서로 봐요</h2>
-  <div class="sheets">
-    <div class="sheet point"><b>1. 달라진 곳</b><span>전날보다 크게 늘거나 준 곳. 오늘 먼저 챙길 곳이에요. 2건이 4건이 돼도 두 배라서, 숫자가 작은 곳은 빼고 봐요.</span></div>
-    <div class="sheet"><b>2. 어제 숫자</b><span>전체가 전날보다 늘었는지 줄었는지.</span></div>
-    <div class="sheet"><b>3. 지난주 같은 요일</b><span>월요일은 원래 많고 금요일은 원래 적다면 전날 대비만으로는 속아요. 7일 전과도 비교해요.</span></div>
-    <div class="sheet"><b>4. 많은 곳</b><span>어제 숫자가 큰 다섯 곳. 전체를 움직인 곳이 어디인지 봐요.</span></div>
-    <div class="sheet"><b>5. 처리 대기</b><span>아직 끝나지 않은 건수. 오늘 끝낼 일의 양이에요.</span></div>
-  </div>
-  <p class="sec-note">1번과 2번에 걸리는 게 없으면 대개 평소와 같은 날이에요. 그래도 5번은 매일 봐요.</p>
-
-  <h2 class="t-h2">예시 파일로 먼저 해 보기</h2>
-  <p class="sec-note" style="margin-top:8px">다섯 가지가 이미 들어 있는 엑셀이에요. 내 표가 주문일 · 거래처 · 품목 · 수량 · 금액 · 상태 순서면 붙여 넣어 바로 쓸 수 있고, 아니면 AI가 준 수식과 비교하는 정답지로 써요.</p>
-  <div class="get" style="margin-top:14px">
-    <a class="ds-btn-pill ghost" href="/free/morning-report-5.xlsx" download="아침보고-한눈에-예시.xlsx" data-track="download_morning5"><i class="ti ti-download"></i> 예시 엑셀 받기</a>
-    <p class="privacy">엑셀·구글 시트에서 열려요 · 매크로 없음 · PC에서 여는 걸 권해요</p>
-  </div>
-  <figure class="pv">
-    <img src="/img/preview-morning5.png" alt="예시 엑셀의 「한눈에」 시트. 달라진 곳 세 줄, 어제 주문 건수와 매출의 전날·지난주 대비, 많이 주문한 다섯 곳과 막대 그림, 처리 대기 건수, 검산 줄이 있다" width="1680" height="1310" loading="lazy">
-    <figcaption>예시 엑셀의 「한눈에」 시트. 숫자는 지어낸 예시예요.</figcaption>
-  </figure>
+  </details>
+  <details class="alt">
+    <summary>예시 엑셀 (다섯 가지가 이미 들어 있어요)</summary>
+    <p class="sec-note" style="margin-top:10px">내 표가 주문일 · 거래처 · 품목 · 수량 · 금액 · 상태 순서면 붙여 넣어 바로 쓸 수 있어요. PC에서 여는 걸 권해요.</p>
+    <div class="get" style="margin-top:12px">
+      <a class="ds-btn-pill ghost" href="/free/morning-report-5.xlsx" download="아침보고-한눈에-예시.xlsx" data-track="download_morning5"><i class="ti ti-download"></i> 예시 엑셀 받기</a>
+    </div>
+    <figure class="pv"><img src="/img/preview-morning5.png" alt="예시 엑셀의 「한눈에」 시트" width="1680" height="1310" loading="lazy"><figcaption>예시 엑셀의 「한눈에」 시트. 숫자는 지어낸 예시예요.</figcaption></figure>
+  </details>
 
   <h2 class="t-h2">같이 쓰면 좋은 것</h2>
   <div class="next">
-    <a href="/tools/prompts/" data-track="morning5_to_prompts"><b>AI에게 엑셀 일을 시키는 문장 10개</b><span>합치기, 중복 찾기, 월별 합계처럼 자주 하는 일을 시키는 문장.</span><span class="go">보기</span></a>
+    <a href="/tools/prompts/" data-track="morning5_to_prompts"><b>AI에게 엑셀 일을 시키는 문장 10개</b><span>먼저 넣어 두는 네 줄과, 합치기·중복 찾기·월별 합계를 시키는 문장.</span><span class="go">보기</span></a>
     <a href="/tools/cost/" data-track="morning5_to_cost"><b>거래처별 원가 계산 양식</b><span>거래처마다 남는 돈과 비율까지.</span><span class="go">받기</span></a>
   </div>
 
-  <p class="sec-note" style="margin-top:28px">여기까지는 혼자 할 수 있어요. 붙여 넣는 일 없이 매일 아침 저절로, 우리 회사 숫자로 나오게 하려면 회사마다 따로 맞춰 드려요. <a href="/#contact" data-track="morning5_to_contact">맡기기 문의</a></p>
+  <p class="sec-note" style="margin-top:28px">여기까지는 혼자 할 수 있어요. 매번 자료를 넣지 않아도 매일 아침 저절로, 우리 회사 숫자로, 화면 한 장으로 나오게 하려면 회사마다 따로 맞춰 드려요. <a href="/#contact" data-track="morning5_to_contact">맡기기 문의</a></p>
 </main>
 
 <footer class="ds-site-foot">
@@ -168,7 +219,7 @@ document.addEventListener("click", function (ev) {
   var b = ev.target.closest ? ev.target.closest("[data-cp]") : null;
   if (!b) return;
   var t = document.getElementById(b.getAttribute("data-cp")).textContent;
-  function 됨() { b.innerHTML = '<i class="ti ti-check"></i> 복사했어요'; setTimeout(function () { b.innerHTML = '<i class="ti ti-copy"></i> 문장 복사'; }, 1800); }
+  function 됨() { b.innerHTML = '<i class="ti ti-check"></i> 복사했어요'; setTimeout(function () { b.innerHTML = '<i class="ti ti-copy"></i> ' + (b.getAttribute('data-cp') === 'm5f' ? '수식판 문장 복사' : '문장 복사'); }, 1800); }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(됨, function () {});
 });
 </script>
