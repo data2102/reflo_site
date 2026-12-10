@@ -101,3 +101,10 @@ table.t{border-collapse:collapse;width:100%;font-size:var(--fs-caption);font-var
 dialog.zoom{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
 dialog.zoom::backdrop{background:rgba(25,31,40,.72)}
 dialog.zoom img{display:block;max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:var(--radius-md);background:var(--surface);cursor:zoom-out}
+
+/* 쪽 맨 아래 강조 상자: 자동화 한 줄 + 맞춤 문의 (2026-12-10) */
+.cta-box{margin-top:32px;padding:20px 22px;border-radius:var(--radius-lg);background:var(--accent-bg);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-secondary)}
+.cta-box p{margin:0}
+.cta-box p+p{margin-top:8px}
+.cta-box b{color:var(--text-primary);font-weight:var(--fw-bold)}
+.cta-box .ds-btn-pill{margin-top:14px}
