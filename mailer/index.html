@@ -125,6 +125,10 @@
     .fact dt{width:auto}
   }
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.check5{max-width:720px;margin:20px auto 0;padding:0;list-style:none;counter-reset:c;display:grid;gap:10px;text-align:left}
+.check5 li{counter-increment:c;position:relative;padding:16px 18px 16px 56px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-secondary)}
+.check5 li::before{content:counter(c);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--accent-bg);color:var(--accent-strong);font-weight:var(--fw-bold);display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption)}
+.check5 b{display:block;color:var(--text-primary);font-weight:var(--fw-bold);margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -172,6 +176,19 @@
     </div>
   </div>
 </div>
+
+<section class="ds-mkt-section" id="check5">
+  <h2 class="ds-mkt-h2">보내기 전에 확인할 5가지</h2>
+  <p class="ds-mkt-lead">프로그램이 없어도 이 다섯 가지는 손으로 볼 수 있어요. 공지가 빠지는 건 대개 여기서예요.</p>
+  <ol class="check5">
+    <li><b>주소 형식이 틀린 줄이 없나</b>「@」 뒤가 비었거나 「.com」이 빠진 주소는 조용히 안 가요. 명단을 주소 순으로 정렬하면 눈에 잘 띄어요.</li>
+    <li><b>같은 주소가 두 번 있지 않나</b>대소문자만 다른 것도 같은 주소예요. 같은 공지를 두 번 받으면 받는 분도 헷갈려요.</li>
+    <li><b>광고가 아니라 공지인가</b>이미 거래·이용 관계가 있는 분께 보내는 안내만요. 동의 없는 광고 메일은 정보통신망법 위반이에요.</li>
+    <li><b>메일 서비스의 하루 한도 안인가</b>서비스마다 한도가 달라요. 넘기면 계정이 잠기니, 쓰시는 메일의 안내를 먼저 확인해요.</li>
+    <li><b>누가 못 받았는지 남길 곳이 있나</b>「보냈어요」만으로는 나중에 물어볼 때 답할 수 없어요. 받은 사람·못 받은 사람·이유를 한 표에 남겨요.</li>
+  </ol>
+  <p class="ds-mkt-lead" style="margin-top:18px">이 프로그램은 1·2번을 보내기 전에 목록으로 보여 주고, 5번을 결과 파일로 남겨요.</p>
+</section>
 
 <section class="ds-mkt-section">
   <h2 class="ds-mkt-h2">뭐가 다른가요</h2>
