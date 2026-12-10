@@ -33,12 +33,13 @@
 .steps b{color:var(--text-primary)}
 .warnbox{margin-top:14px;padding:16px 18px;border-radius:var(--radius-lg);background:var(--warm-bg);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-secondary)}
 .warnbox b{color:var(--warm)}
-.get .ds-btn-pill.ghost{background:var(--surface);color:var(--text-primary);border:1px solid var(--border-strong)}
+.warnbox p{margin:0}
+.warnbox p+p{margin-top:8px}
+.warnbox .ds-btn-pill{margin-top:14px}
+.get .ds-btn-pill.ghost,.warnbox .ds-btn-pill.ghost{background:var(--surface);color:var(--text-primary);border:1px solid var(--border-strong)}
 .five{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:var(--radius-xl);border:1px solid var(--border)}
 .out{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:18px 20px;margin-top:14px}
 .out pre{margin:0;white-space:pre-wrap;word-break:keep-all;font-family:var(--font-sans);font-size:var(--fs-body);line-height:1.75;color:var(--text-primary)}
-details.alt{margin-top:14px;border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 18px}
-details.alt summary{cursor:pointer;font-weight:var(--fw-bold);font-size:var(--fs-body)}
 </style>
 </head>
 <body>
@@ -79,7 +80,7 @@ details.alt summary{cursor:pointer;font-weight:var(--fw-bold);font-size:var(--fs
   <h2 class="t-h2">AI에게 이 문장을 붙여 넣어요</h2>
   <ol class="steps">
     <li>아래 <b>문장 복사</b>를 눌러요.</li>
-    <li>쓰는 AI(ChatGPT, Claude 등)에 붙여 넣고, 아래쪽 <b>「볼 숫자」 한 줄</b>만 내 자료에 맞게 고쳐요.</li>
+    <li>쓰는 AI(ChatGPT, Claude 등)에 붙여 넣고, 문장 맨 아래 <b>「볼 숫자」 한 줄</b>만 내 자료에 맞게 고쳐요.</li>
     <li><b>엑셀 파일을 올리거나</b> 표를 복사해서 붙여 넣어요.</li>
     <li>받은 보고를 그대로 공유해요. 내일은 같은 대화에 새 자료만 주면 돼요.</li>
   </ol>
@@ -87,7 +88,7 @@ details.alt summary{cursor:pointer;font-weight:var(--fw-bold);font-size:var(--fs
     <button type="button" class="ds-btn-pill primary" data-cp="m5" data-track="copy_morning5"><i class="ti ti-copy"></i> 문장 복사</button>
     <p class="privacy">회원가입 없음 · 이 쪽에서는 아무것도 올라가지 않아요</p>
   </div>
-  <div class="pbox"><pre id="m5">아래 자료로 &#x27;아침 보고&#x27;를 만들어 줘. 매일 같은 형식으로 받을 거라서, 형식은 [보고 형식]을 그대로 지켜 줘.
+  <div class="pbox" id="m5box" hidden><pre id="m5">아래 자료로 &#x27;아침 보고&#x27;를 만들어 줘. 매일 같은 형식으로 받을 거라서, 형식은 [보고 형식]을 그대로 지켜 줘.
 
 [먼저 할 일]
 - 자료에서 ① 날짜 ② 나눠 볼 이름(거래처·매장·서비스 같은 것) ③ 세거나 더할 숫자 ④ 상태(있으면) 열을 찾아서, 보고 맨 위에 한 줄로 적어 줘. 어느 열인지 헷갈리면 정하지 말고 먼저 물어봐.
@@ -116,7 +117,11 @@ details.alt summary{cursor:pointer;font-weight:var(--fw-bold);font-size:var(--fs
 
 [자료]
 (여기에 엑셀 파일을 올리거나, 표를 복사해서 붙여 넣어요)</pre></div>
-  <p class="warnbox"><b>자료를 AI에 올리는 일이에요.</b> 거래처 이름이나 금액처럼 민감한 것은 가리거나 바꿔서 올리고, 회사에 AI 사용 규정이 있으면 그것부터 확인하세요.</p>
+  <div class="warnbox">
+    <p><b>AI에 자료를 올려야 하는 일이에요.</b> 거래처 이름이나 금액처럼 민감한 것은 가리거나 바꿔서 올리는 걸 권해요.</p>
+    <p>회사 자료를 AI에 올리지 않고 보고서 작성이나 업무 자동화가 필요하시면 문의해 주세요.</p>
+    <a class="ds-btn-pill ghost" href="/#contact" data-track="morning5_warn_contact">문의하기</a>
+  </div>
 
   <h2 class="t-h2">받은 보고가 맞는지 확인하는 법</h2>
   <ul class="miss">
@@ -137,38 +142,6 @@ details.alt summary{cursor:pointer;font-weight:var(--fw-bold);font-size:var(--fs
     <div class="sheet"><b>5. 처리 대기</b><span>아직 끝나지 않은 건수. 오늘 끝낼 일의 양이에요.</span></div>
   </div>
   <p class="sec-note">1번과 2번에 걸리는 게 없으면 대개 평소와 같은 날이에요. 그래도 5번은 매일 봐요.</p>
-
-  <h2 class="t-h2">자료를 AI에 올릴 수 없다면</h2>
-  <p class="sec-note" style="margin-top:8px">회사 자료를 밖으로 내보낼 수 없을 때 쓰는 방법이 두 가지 있어요.</p>
-  <details class="alt">
-    <summary>수식만 받는 문장 (열 이름과 지어낸 예시 3줄만 알려 줘요)</summary>
-    <p class="sec-note" style="margin-top:10px">AI는 내 엑셀에 넣을 수식만 만들어 주고, 숫자는 내 엑셀이 계산해요. 결과는 보고 글이 아니라 표 한 장이에요.</p>
-    <div class="get" style="margin-top:12px"><button type="button" class="ds-btn-pill ghost" data-cp="m5f" data-track="copy_morning5_formula"><i class="ti ti-copy"></i> 수식판 문장 복사</button></div>
-    <div class="pbox"><pre id="m5f">엑셀로 매일 아침 현황을 한 장에 보려고 해요. 아래 순서대로 도와주세요.
-
-1. 먼저 제 표가 어떻게 생겼는지 물어봐 주세요: 시트 이름, 머리글이 몇 행에 있는지, 열 이름, 예시 3줄. (회사 자료 대신 지어낸 예시를 드릴게요.)
-2. 제 열 중에서 ① 날짜 ② 나눠 볼 이름(거래처·매장·서비스 같은 것) ③ 세거나 더할 숫자 ④ 상태(있으면)를 짝지어 보여 주고, 맞는지 저에게 확인받으세요. 헷갈리면 마음대로 정하지 말고 물어보세요. 한 줄이 한 건인지, 한 줄에 건수가 적혀 있는지도 확인하세요.
-3. 확인이 끝나면 새 시트 &#x27;한눈에&#x27;에 넣을 수식을 만들어 주세요. 칸 주소(예: B2)와 넣을 내용을 표로 주세요. 나눠 볼 이름 목록은 제가 &#x27;한눈에&#x27; 시트의 한 열에 직접 적을게요. 어느 칸부터 적으면 되는지 알려 주세요.
-   - 기준일: 자료의 가장 마지막 날짜 / 전날: 그 앞의, 자료가 있는 날 / 지난주: 기준일에서 7일 전
-   - 어제 숫자: 기준일의 전체 숫자, 전날과 비교한 증감률
-   - 지난주 같은 요일: 7일 전의 전체 숫자, 그날과 비교한 증감률
-   - 이름별 표: 이름마다 기준일 숫자, 전날 숫자, 증감률
-   - 달라진 곳: 이름별 표에서 전날보다 50% 넘게 늘거나 준 줄에 &quot;확인&quot; 표시 (기준일과 전날 중 큰 쪽이 5 미만이면 표시하지 않기)
-   - 많은 곳: 기준일 숫자가 큰 순서로 1~5위의 이름과 숫자 (숫자가 같은 곳이 있어도 같은 이름이 두 번 나오지 않게)
-   - 처리 대기: 상태가 끝나지 않은 줄 수 (상태 열이 없으면 이 칸은 빼기)
-   - 검산: 이름별 기준일 숫자를 다 더한 값이 기준일 전체 숫자와 같은지
-4. 엑셀 2016과 구글 시트에서 모두 되는 함수만 쓰세요(FILTER, UNIQUE, LET, XLOOKUP 같은 새 함수는 쓰지 않기). 날짜에 시간이 붙어 있어도 세어지게 하고, 0으로 나누게 되면 빈칸으로 두세요. 자료 범위는 열 전체(A:A)가 아니라 머리글 다음 행부터 5000행까지로 잡으세요.
-5. 숫자를 직접 계산해서 알려 주지 말고 수식만 주세요. 모르는 것은 지어내지 말고 물어보세요.
-6. 마지막에, 보기 좋게 만드는 법을 세 줄로 알려 주세요(날짜·백분율 서식, &quot;확인&quot; 줄에 색 넣기).</pre></div>
-  </details>
-  <details class="alt">
-    <summary>예시 엑셀 (다섯 가지가 이미 들어 있어요)</summary>
-    <p class="sec-note" style="margin-top:10px">내 표가 주문일 · 거래처 · 품목 · 수량 · 금액 · 상태 순서면 붙여 넣어 바로 쓸 수 있어요. PC에서 여는 걸 권해요.</p>
-    <div class="get" style="margin-top:12px">
-      <a class="ds-btn-pill ghost" href="/free/morning-report-5.xlsx" download="아침보고-한눈에-예시.xlsx" data-track="download_morning5"><i class="ti ti-download"></i> 예시 엑셀 받기</a>
-    </div>
-    <figure class="pv"><img src="/img/preview-morning5.png" alt="예시 엑셀의 「한눈에」 시트" width="1680" height="1310" loading="lazy"><figcaption>예시 엑셀의 「한눈에」 시트. 숫자는 지어낸 예시예요.</figcaption></figure>
-  </details>
 
   <h2 class="t-h2">같이 쓰면 좋은 것</h2>
   <div class="next">
@@ -219,8 +192,9 @@ document.addEventListener("click", function (ev) {
   var b = ev.target.closest ? ev.target.closest("[data-cp]") : null;
   if (!b) return;
   var t = document.getElementById(b.getAttribute("data-cp")).textContent;
-  function 됨() { b.innerHTML = '<i class="ti ti-check"></i> 복사했어요'; setTimeout(function () { b.innerHTML = '<i class="ti ti-copy"></i> ' + (b.getAttribute('data-cp') === 'm5f' ? '수식판 문장 복사' : '문장 복사'); }, 1800); }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(됨, function () {});
+  function 됨() { b.innerHTML = '<i class="ti ti-check"></i> 복사했어요'; setTimeout(function () { b.innerHTML = '<i class="ti ti-copy"></i> 문장 복사'; }, 1800); }
+  function 안됨() { document.getElementById("m5box").hidden = false; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(됨, 안됨); else 안됨();
 });
 </script>
 <script src="/analytics.js"></script>
