@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예시상사 · 주문 접수 · 일별 운영 대시보드</title>
+<style>
+:root{ color-scheme:light dark;
+  --plane:#f2f4f6; --surface:#ffffff; --ink:#191f28; --ink2:#4e5968; --muted:#8b95a1;
+  --grid:#e9ecef; --axis:#c4c9d0; --border:#eef1f4; --border-strong:#d1d6db;
+  --s1:#3182f6; --s2:#12b886; --s3:#f59f00; --track:#f2f4f6;
+  --good-ink:#12b886; --good:#12b886; --warn:#b7791f; --crit:#f03e3e;
+  --crit-bg:#fff0f0; --warn-bg:#fff9db; --info-bg:#e8f3ff; --ok-bg:#e6fcf5; --accent-bg:#e8f3ff;
+  --shadow-card:0 1px 3px rgba(0,0,0,.06); --shadow-pop:0 8px 24px rgba(0,0,0,.12); }
+@media (prefers-color-scheme:dark){ :root:where(:not([data-theme="light"])){
+  --plane:#0f1117; --surface:#181b24; --ink:#e6e8ee; --ink2:#c5c9d3; --muted:#8a90a2;
+  --grid:#232733; --axis:#3a3f4d; --border:#1e2129; --border-strong:#262a35;
+  --s1:#22d3ee; --s2:#34d399; --s3:#fbbf24; --track:#12141b;
+  --good-ink:#34d399; --good:#34d399; --warn:#fbbf24; --crit:#f87171;
+  --crit-bg:#2e1414; --warn-bg:#2e2408; --info-bg:#10313a; --ok-bg:#0f2e26; --accent-bg:#10313a;
+  --shadow-card:0 1px 3px rgba(0,0,0,.4); --shadow-pop:0 8px 24px rgba(0,0,0,.5);}}
+:root[data-theme="dark"]{ --plane:#0f1117; --surface:#181b24; --ink:#e6e8ee; --ink2:#c5c9d3; --muted:#8a90a2;
+  --grid:#232733; --axis:#3a3f4d; --border:#1e2129; --border-strong:#262a35;
+  --s1:#22d3ee; --s2:#34d399; --s3:#fbbf24; --track:#12141b;
+  --good-ink:#34d399; --good:#34d399; --warn:#fbbf24; --crit:#f87171;
+  --crit-bg:#2e1414; --warn-bg:#2e2408; --info-bg:#10313a; --ok-bg:#0f2e26; --accent-bg:#10313a;
+  --shadow-card:0 1px 3px rgba(0,0,0,.4); --shadow-pop:0 8px 24px rgba(0,0,0,.5);}
+*{box-sizing:border-box} body{margin:0;background:var(--plane);color:var(--ink);
+ font-family:'Noto Sans KR','Pretendard',system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:14px;line-height:1.6}
+.wrap{max-width:1160px;margin:0 auto;padding:22px 20px 60px}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;font-weight:500;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:12.5px}
+.toolbar{margin-left:auto;display:flex;gap:8px}
+button{font:inherit;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--border-strong);
+ border-radius:10px;padding:7px 12px;cursor:pointer} button:hover{background:var(--track)}
+h2{font-size:15px;margin:28px 0 10px;font-weight:500;color:var(--ink2)}
+h2 .hint{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow-card)}
+.grid{display:grid;gap:12px}.two{grid-template-columns:1fr 1fr}.k4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:840px){.two,.k4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.two,.k4{grid-template-columns:1fr}}
+.alerts{display:flex;flex-direction:column;gap:8px}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;font-size:13px}
+.alert .ic{font-weight:500;flex-shrink:0}
+.alert.crit{background:var(--crit-bg)} .alert.crit .ic{color:var(--crit)}
+.alert.warn{background:var(--warn-bg)} .alert.warn .ic{color:var(--warn)}
+.alert.info{background:var(--info-bg)} .alert.info .ic{color:var(--s1)}
+.alert.ok{background:var(--ok-bg)} .alert.ok .ic{color:var(--good)}
+.tile .lab{color:var(--ink2);font-size:12.5px;font-weight:500}
+.tile .big{font-size:27px;font-weight:500;letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin:4px 0 8px;line-height:1.15}
+.tile .unit{font-size:12.5px;color:var(--muted);font-weight:400}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11.5px;font-weight:500;padding:3px 9px;border-radius:20px;background:var(--track);
+ color:var(--ink2);font-variant-numeric:tabular-nums;display:inline-flex;gap:3px;align-items:center}
+.chip.pos{color:var(--good-ink)} .chip.neg{color:var(--crit)} .chip .t{color:var(--muted);font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:11px 9px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+td.l{white-space:normal;max-width:320px;line-height:1.35}
+th{color:var(--muted);font-weight:500;font-size:11.5px;white-space:nowrap}
+.up{color:var(--good-ink);font-weight:500} .down{color:var(--crit);font-weight:500}
+.code{color:var(--muted);font-size:11px}
+.mgbar{height:8px;border-radius:999px;background:var(--s1);display:inline-block;vertical-align:middle;margin-left:6px}
+tr.tot td{border-top:1.5px solid var(--border-strong);border-bottom:none;font-weight:500;background:var(--track)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--ink2);font-size:12px;margin-bottom:8px;align-items:center}
+.legend .sw{width:14px;height:3px;border-radius:2px;display:inline-block}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.tt{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--border);
+ border-radius:12px;padding:8px 11px;font-size:12px;box-shadow:var(--shadow-pop);opacity:0;
+ transition:opacity .08s;z-index:9;font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-size:12px;margin-top:8px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.axis-t{fill:var(--muted);font-size:10.5px}
+@media print{
+  :root, :root[data-theme="dark"]{
+    --plane:#fff; --surface:#fff; --ink:#191f28; --ink2:#4e5968; --muted:#8b95a1;
+    --grid:#e9ecef; --axis:#c4c9d0; --border:#e5e8eb; --border-strong:#d1d6db;
+    --s1:#3182f6; --s2:#12b886; --s3:#f59f00; --track:#f2f4f6;
+    --good-ink:#12b886; --crit:#f03e3e; --warn:#b7791f;
+    --crit-bg:#fff0f0; --warn-bg:#fff9db; --info-bg:#e8f3ff; --ok-bg:#e6fcf5; --good:#12b886; --accent-bg:#e8f3ff; }
+  body{background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .toolbar,.note{display:none !important}
+  .wrap{max-width:none; padding:4px 0}
+  h1{font-size:16px} h2{break-after:avoid; margin-top:12px}
+  .card,.alert,.tile,tr{break-inside:avoid}
+  svg{max-height:250px}
+}
+@page{ margin:12mm }
+</style><style class="rf-fix">.card{overflow-x:auto}@media(max-width:520px){.rf-mid{display:none}}</style><meta name="description" content="이상 신호, 숫자 카드, 추세, 거래처 순위가 매일 아침 한 화면에 나오는 운영 대시보드 예시예요. 예시 데이터로 직접 눌러 볼 수 있어요.">
+<link rel="canonical" href="https://refloworks.com/demo/daily.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="리플로 Reflo">
+<meta property="og:title" content="일별 운영 대시보드 예시 · 리플로">
+<meta property="og:description" content="이상 신호, 숫자 카드, 추세, 거래처 순위가 매일 아침 한 화면에 나오는 운영 대시보드 예시예요. 예시 데이터로 직접 눌러 볼 수 있어요.">
+<meta property="og:image" content="https://refloworks.com/og.png">
+<style class="rf-demo">#pdf,#exphtml,#reload,#save{display:none!important}</style>
+<script src="/analytics.js" defer></script>
+</head><body><div style="position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;background:#191f28;color:#fff;font:600 14px/1.4 Pretendard,'Noto Sans KR',sans-serif"><a href="../" data-track="demo_daily_back" style="color:#fff;text-decoration:none;white-space:nowrap">← 리플로</a><span class="rf-mid" style="font-weight:500;opacity:.85;flex:1;text-align:center">예시 데이터 · 눌러 보고 바꿔 보세요</span><a href="../#contact" data-track="demo_daily_contact" style="color:#fff;background:#3182f6;padding:6px 14px;border-radius:99px;text-decoration:none;white-space:nowrap">맡기기 문의</a></div>
+<div class="wrap">
+  <header>
+    <h1 id="title">주문 접수 · 일별 운영</h1>
+    <span class="sub" id="sub"></span>
+    <div class="toolbar">
+      <button id="pdf" title="인쇄 대화상자에서 'PDF로 저장' 선택">📄 PDF</button>
+      <button id="exphtml" title="자체완결 HTML 파일로 저장 (설치 없이 열림)">📥 HTML</button>
+      <button id="reload" title="새 데이터 적재 후 눌러 반영">↻ 새로고침</button>
+      <button id="theme" title="라이트/다크">◐</button>
+    </div>
+  </header>
+  <div id="app"></div>
+<div class="tt" id="tt"></div>
+<script>
+const DATA={"service": "주문 접수", "unitPrice": 12000, "ref": "2026-11-30", "refWd": "월", "prevBiz": "2026-11-27", "prevWd": "금", "wow": "2026-11-23", "wowWd": "월", "memberCount": 120, "snapshot": {"sucSum": {"v": 4942, "dod": 0.2505060728744939, "wow": 0.07621951219512191}, "attSum": {"v": 5357, "dod": 0.2458139534883721, "wow": 0.07204322593556123}, "revenue": {"v": 59304000.0, "dod": 0.2505060728744939, "wow": 0.07621951219512191}, "active": {"v": 113, "dod": -0.017391304347826098, "wow": 0.008928571428571397}}, "trend": {"days": ["2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30"], "values": [4649, 4259, 4146, 4017, 3887, 4733, 4251, 4153, 3981, 3807, 4703, 4121, 4031, 4165, 3831, 4592, 4212, 4094, 4136, 3952, 4942]}, "anomalies": [{"level": "crit", "icon": "⚠", "mag": 112, "text": "C-0346(늘봄상회, 이도현) 전일(11-27) 대비 급감(-62%, 112건→43건)"}, {"level": "warn", "icon": "▲", "mag": 376, "text": "C-0288(다온스토어, 이도현) 전일(11-27) 대비 급증(+86%, 202건→376건)"}, {"level": "warn", "icon": "▲", "mag": 133, "text": "C-0198(누리산업, 이도현) 전일(11-27) 대비 급증(+62%, 82건→133건)"}, {"level": "warn", "icon": "▲", "mag": 99, "text": "C-0228(온누리베이커리, 이도현) 전일(11-27) 대비 급증(+71%, 58건→99건)"}, {"level": "warn", "icon": "▲", "mag": 73, "text": "C-0162(햇살식품, 박서준) 전일(11-27) 대비 급증(+55%, 47건→73건)"}], "topMembers": [{"code": "C-0251", "name": "햇살상사", "manager": "김민지", "cur": 517, "prev": 452, "wowv": 459, "dod": 0.14380530973451333, "wow": 0.1263616557734204, "mtd": 9273}, {"code": "C-0288", "name": "다온스토어", "manager": "이도현", "cur": 376, "prev": 202, "wowv": 275, "dod": 0.8613861386138615, "wow": 0.3672727272727272, "mtd": 5536}, {"code": "C-0158", "name": "새길무역", "manager": "박서준", "cur": 241, "prev": 196, "wowv": 208, "dod": 0.22959183673469385, "wow": 0.15865384615384626, "mtd": 4006}, {"code": "C-0345", "name": "마루식품", "manager": "김민지", "cur": 185, "prev": 150, "wowv": 177, "dod": 0.2333333333333334, "wow": 0.04519774011299438, "mtd": 3329}, {"code": "C-0198", "name": "누리산업", "manager": "이도현", "cur": 133, "prev": 82, "wowv": 88, "dod": 0.6219512195121952, "wow": 0.5113636363636365, "mtd": 1805}, {"code": "C-0218", "name": "새한식품", "manager": "최유나", "cur": 126, "prev": 113, "wowv": 130, "dod": 0.11504424778761058, "wow": -0.03076923076923077, "mtd": 2750}, {"code": "C-0215", "name": "솔빛물산", "manager": "한지우", "cur": 114, "prev": 95, "wowv": 111, "dod": 0.19999999999999996, "wow": 0.027027027027026973, "mtd": 2154}, {"code": "C-0285", "name": "다온상사", "manager": "최유나", "cur": 106, "prev": 76, "wowv": 101, "dod": 0.39473684210526305, "wow": 0.04950495049504955, "mtd": 1963}, {"code": "C-0228", "name": "온누리베이커리", "manager": "이도현", "cur": 99, "prev": 58, "wowv": 66, "dod": 0.7068965517241379, "wow": 0.5, "mtd": 1298}, {"code": "C-0290", "name": "이음가구", "manager": "최유나", "cur": 87, "prev": 65, "wowv": 87, "dod": 0.33846153846153837, "wow": 0.0, "mtd": 1457}, {"code": "C-0166", "name": "라온상사", "manager": "김민지", "cur": 82, "prev": 64, "wowv": 86, "dod": 0.28125, "wow": -0.046511627906976716, "mtd": 1636}, {"code": "C-0003", "name": "라온문구", "manager": "김민지", "cur": 81, "prev": 66, "wowv": 85, "dod": 0.2272727272727273, "wow": -0.04705882352941182, "mtd": 1352}, {"code": "C-0162", "name": "햇살식품", "manager": "박서준", "cur": 73, "prev": 47, "wowv": 51, "dod": 0.553191489361702, "wow": 0.43137254901960786, "mtd": 966}, {"code": "C-0220", "name": "푸른약국", "manager": "김민지", "cur": 71, "prev": 61, "wowv": 76, "dod": 0.16393442622950816, "wow": -0.06578947368421051, "mtd": 1537}, {"code": "C-0294", "name": "소담상사", "manager": "최유나", "cur": 64, "prev": 47, "wowv": 67, "dod": 0.36170212765957444, "wow": -0.04477611940298509, "mtd": 1216}], "momUp": [{"code": "C-0288", "name": "다온스토어", "manager": "이도현", "cur": 398, "prev": 291, "delta": 107, "pct": 0.36769759450171824}, {"code": "C-0251", "name": "햇살상사", "manager": "김민지", "cur": 574, "prev": 508, "delta": 66, "pct": 0.12992125984251968}, {"code": "C-0198", "name": "누리산업", "manager": "이도현", "cur": 141, "prev": 94, "delta": 47, "pct": 0.5}, {"code": "C-0228", "name": "온누리베이커리", "manager": "이도현", "cur": 106, "prev": 70, "delta": 36, "pct": 0.5142857142857142}, {"code": "C-0158", "name": "새길무역", "manager": "박서준", "cur": 261, "prev": 226, "delta": 35, "pct": 0.15486725663716805}, {"code": "C-0162", "name": "햇살식품", "manager": "박서준", "cur": 76, "prev": 54, "delta": 22, "pct": 0.40740740740740744}, {"code": "C-0041", "name": "담은무역", "manager": "이도현", "cur": 43, "prev": 25, "delta": 18, "pct": 0.72}, {"code": "C-0095", "name": "나래카페", "manager": "김민지", "cur": 33, "prev": 18, "delta": 15, "pct": 0.8333333333333333}, {"code": "C-0034", "name": "새봄상점", "manager": "박서준", "cur": 34, "prev": 20, "delta": 14, "pct": 0.7}, {"code": "C-0077", "name": "누리마트", "manager": "박서준", "cur": 20, "prev": 8, "delta": 12, "pct": 1.5}], "momDown": [{"code": "C-0346", "name": "늘봄상회", "manager": "이도현", "cur": 46, "prev": 144, "delta": -98, "pct": -0.6805555555555556}, {"code": "C-0380", "name": "하나산업", "manager": "이도현", "cur": 21, "prev": 39, "delta": -18, "pct": -0.46153846153846156}, {"code": "C-0394", "name": "온누리몰", "manager": "김민지", "cur": 23, "prev": 34, "delta": -11, "pct": -0.32352941176470584}, {"code": "C-0256", "name": "솔빛유통", "manager": "박서준", "cur": 17, "prev": 25, "delta": -8, "pct": -0.31999999999999995}, {"code": "C-0385", "name": "모아마트", "manager": "정하늘", "cur": 11, "prev": 19, "delta": -8, "pct": -0.42105263157894735}, {"code": "C-0166", "name": "라온상사", "manager": "김민지", "cur": 88, "prev": 95, "delta": -7, "pct": -0.0736842105263158}, {"code": "C-0218", "name": "새한식품", "manager": "최유나", "cur": 141, "prev": 147, "delta": -6, "pct": -0.04081632653061229}, {"code": "C-0160", "name": "다온상회", "manager": "이도현", "cur": 28, "prev": 34, "delta": -6, "pct": -0.17647058823529416}, {"code": "C-0309", "name": "새길카페", "manager": "김민지", "cur": 23, "prev": 29, "delta": -6, "pct": -0.2068965517241379}, {"code": "C-0050", "name": "하나테크", "manager": "이도현", "cur": 13, "prev": 19, "delta": -6, "pct": -0.3157894736842105}], "managers": [{"manager": "김민지", "prev": 1404, "cur": 1627, "wowv": 1515, "n": 39, "share": 0.3292189397005261, "dod": 0.15883190883190879, "wow": 0.07392739273927385}, {"manager": "이도현", "prev": 943, "cur": 1248, "wowv": 1140, "n": 28, "share": 0.25252934034803726, "dod": 0.3234358430540827, "wow": 0.09473684210526323}, {"manager": "박서준", "prev": 672, "cur": 874, "wowv": 783, "n": 20, "share": 0.17685147713476326, "dod": 0.30059523809523814, "wow": 0.1162196679438059}, {"manager": "최유나", "prev": 594, "cur": 749, "wowv": 743, "n": 20, "share": 0.15155807365439095, "dod": 0.26094276094276103, "wow": 0.008075370121130465}, {"manager": "한지우", "prev": 233, "cur": 271, "wowv": 259, "n": 6, "share": 0.05483609874544719, "dod": 0.16309012875536477, "wow": 0.04633204633204624}, {"manager": "정하늘", "prev": 106, "cur": 173, "wowv": 152, "n": 7, "share": 0.03500607041683529, "dod": 0.6320754716981132, "wow": 0.13815789473684204}], "managerTotal": {"n": 120, "prev": 3952, "cur": 4942}};
+const $=(s,r=document)=>r.querySelector(s);
+const NS="http://www.w3.org/2000/svg";
+const tt=$("#tt");
+const fmtN=n=>n==null?"–":Math.round(n).toLocaleString();
+const won=v=>Math.round(v).toLocaleString()+"원";
+const signPct=x=>x==null?"–":(x>=0?"+":"")+(x*100).toFixed(1)+"%";
+const signN=n=>n==null?"–":(n>=0?"+":"")+Math.round(n).toLocaleString();
+const md=s=>s.slice(5);
+function add(p,t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.appendChild(e);return e;}
+function svg(w,h){const s=document.createElementNS(NS,"svg");s.setAttribute("viewBox",`0 0 ${w} ${h}`);s.setAttribute("width",w);s.setAttribute("height",h);return s;}
+function E(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function TT(html,ev){tt.innerHTML=html;tt.style.opacity=1;const x=ev.clientX+14,y=ev.clientY+14;
+  tt.style.left=Math.min(x,innerWidth-tt.offsetWidth-8)+"px";tt.style.top=Math.min(y,innerHeight-tt.offsetHeight-8)+"px";}
+const hideTT=()=>tt.style.opacity=0;
+const lab=m=>`${m.code}(${m.name}${m.manager?", "+m.manager:""})`;
+
+function alerts(){
+  const box=E("div","alerts"),A=DATA.anomalies;
+  if(!A.length){box.appendChild(E("div","alert ok",'<span class="ic">✓</span><span>기준일 특이사항 없음 — 전체·거래처 주문 모두 정상 범위입니다.</span>'));return box;}
+  for(const a of A)box.appendChild(E("div","alert "+a.level,`<span class="ic">${a.icon}</span><span>${a.text}</span>`));
+  return box;
+}
+function chip(label,val,pos=true){
+  if(val==null)return `<span class="chip"><span class="t">${label}</span> –</span>`;
+  const good=pos?val>=0:val<0,cls=val===0?"":(good?"pos":"neg"),arr=val>0?"▲":(val<0?"▼":"–");
+  return `<span class="chip ${cls}"><span class="t">${label}</span>${arr} ${signPct(Math.abs(val)?val:0)}</span>`;
+}
+function kpiTiles(){
+  const g=E("div","grid k4"),S=DATA.snapshot,rd=md(DATA.ref);
+  const tiles=[
+    [`주문 완료 합계 (${rd})`,fmtN(S.sucSum.v),"건",chip("전일",S.sucSum.dod)+chip("전주",S.sucSum.wow)],
+    [`주문 접수 합계 (${rd})`,fmtN(S.attSum.v),"건",chip("전일",S.attSum.dod)+chip("전주",S.attSum.wow)],
+    [`예상매출 (${rd})`,won(S.revenue.v),"",chip("전일",S.revenue.dod)+chip("전주",S.revenue.wow)],
+    [`주문한 거래처 (${rd})`,fmtN(S.active.v),"곳",chip("전일",S.active.dod)+chip("전주",S.active.wow)],
+  ];
+  for(const[l,b,u,c]of tiles)g.appendChild(E("div","card tile",
+    `<div class="lab">${l}</div><div class="big">${b} <span class="unit">${u}</span></div><div class="chips">${c}</div>`));
+  return g;
+}
+function lineDaily(days,values,yfmt){
+  const W=560,H=220,padL=70,padR=24,padT=12,padB=24;
+  const N=days.length,xs=days.map((_,i)=>padL+(W-padL-padR)*(N<=1?.5:i/(N-1)));
+  let ymin=Math.min(...values),ymax=Math.max(...values);const pad=(ymax-ymin)*0.12||1;ymax+=pad;ymin=Math.max(0,ymin-pad);
+  const y=v=>padT+(H-padT-padB)*(1-(v-ymin)/(ymax-ymin));
+  const s=svg(W,H);
+  for(let g=0;g<=4;g++){const gv=ymin+(ymax-ymin)*g/4,gy=y(gv);
+    add(s,"line",{x1:padL,y1:gy,x2:W-padR,y2:gy,stroke:"var(--grid)","stroke-width":1});
+    add(s,"text",{x:padL-7,y:gy+4,"text-anchor":"end",class:"axis-t"},yfmt(gv));}
+  const stride=Math.max(1,Math.round(N/8));
+  days.forEach((d,i)=>{if(i%stride===0||i===N-1)add(s,"text",{x:xs[i],y:H-7,"text-anchor":"middle",class:"axis-t"},md(d));});
+  let dd="";values.forEach((v,i)=>{dd+=(dd?"L":"M")+xs[i]+" "+y(v);});
+  add(s,"path",{d:dd,fill:"none",stroke:"var(--s1)","stroke-width":2,"stroke-linejoin":"round"});
+  values.forEach((v,i)=>add(s,"circle",{cx:xs[i],cy:y(v),r:2.8,fill:"var(--s1)",stroke:"var(--surface)","stroke-width":1.3}));
+  const cx=add(s,"line",{x1:0,y1:padT,x2:0,y2:H-padB,stroke:"var(--axis)","stroke-width":1,opacity:0});
+  const hit=add(s,"rect",{x:padL,y:padT,width:W-padL-padR,height:H-padT-padB,fill:"transparent"});hit.style.cursor="crosshair";
+  hit.addEventListener("mousemove",e=>{const b=s.getBoundingClientRect(),rx=(e.clientX-b.left)/b.width*W;
+    let bi=0,bd=1e9;xs.forEach((xv,i)=>{const q=Math.abs(xv-rx);if(q<bd){bd=q;bi=i;}});
+    cx.setAttribute("x1",xs[bi]);cx.setAttribute("x2",xs[bi]);cx.setAttribute("opacity",1);
+    TT(`<b>${days[bi]}</b><br>주문 완료 ${fmtN(values[bi])}건`,e);});
+  hit.addEventListener("mouseleave",()=>{cx.setAttribute("opacity",0);hideTT();});
+  return s;
+}
+function tableEl(cols,rows){
+  const t=document.createElement("table");
+  t.innerHTML="<tr>"+cols.map(c=>`<th class="${c.l?'l':''}">${c.h}</th>`).join("")+"</tr>";
+  for(const r of rows)t.innerHTML+="<tr>"+cols.map(c=>`<td class="${c.l?'l':''} ${c.cls?c.cls(r):''}">${c.f(r)}</td>`).join("")+"</tr>";
+  return t;
+}
+const pctCell=v=>v==null?"–":`<span class="${v>=0?'up':'down'}">${v>=0?'▲':'▼'} ${signPct(v).replace('+','')}</span>`;
+const deltaCell=n=>n==null?"–":`<span class="${n>=0?'up':'down'}">${signN(n)}</span>`;
+
+function render(){
+  const app=$("#app");app.innerHTML="";
+  if(DATA.error){app.innerHTML=`<div class="card">${DATA.error}</div>`;return;}
+  $("#title").textContent=DATA.service+" · 일별 운영";
+  const rd=`${DATA.ref}(${DATA.refWd})`, pd=DATA.prevBiz?`${md(DATA.prevBiz)}(${DATA.prevWd})`:"–", wd=DATA.wow?`${md(DATA.wow)}(${DATA.wowWd})`:"–";
+  $("#sub").textContent=`기준일 ${rd} · 전일 ${pd} · 전주 ${wd} · 거래처 ${fmtN(DATA.memberCount)}곳 · 평균 단가 ${fmtN(DATA.unitPrice)}원/건`;
+
+  app.appendChild(E("h2",null,'🚨 이상 신호 <span class="hint">평일 기준 · 직전 영업일 대비 급증/급감</span>'));
+  app.appendChild(alerts());
+
+  app.appendChild(E("h2",null,`기준일 스냅샷 <span class="hint">${rd} · 전일 ${pd} · 전주 ${wd}</span>`));
+  app.appendChild(kpiTiles());
+
+  app.appendChild(E("h2",null,'볼륨 추세 <span class="hint">평일 일별 주문 완료 합계 (주말 제외)</span>'));
+  const c1=E("div","card");
+  c1.appendChild(lineDaily(DATA.trend.days,DATA.trend.values,fmtN));
+  app.appendChild(c1);
+
+  // 거래처 TOP15
+  app.appendChild(E("h2",null,`거래처 TOP 15 <span class="hint">주문 완료 · ${md(DATA.ref)} 기준 내림차순 · 코드(거래처명, 담당자)</span>`));
+  const cTop=E("div","card");
+  cTop.appendChild(tableEl([
+    {h:"거래처코드(거래처명, 담당자)",l:1,f:r=>lab(r)},
+    {h:`전일 건수(${md(DATA.prevBiz)})`,f:r=>fmtN(r.prev)},
+    {h:`대상 건수(${md(DATA.ref)})`,f:r=>fmtN(r.cur)},
+    {h:"전일대비",f:r=>pctCell(r.dod)},
+    {h:"전주대비",f:r=>pctCell(r.wow)},
+    {h:"당월 누적",f:r=>fmtN(r.mtd)},
+  ],DATA.topMembers));
+  app.appendChild(cTop);
+
+  // 담당자별 집계
+  app.appendChild(E("h2",null,`담당자별 집계 <span class="hint">주문 완료 · 비중 · 전일(${md(DATA.prevBiz)})/전주(${md(DATA.wow)}) 대비</span>`));
+  const cMgr=E("div","card");
+  const maxShare=Math.max(...DATA.managers.map(g=>g.share),0.0001);
+  const mgrTbl=tableEl([
+    {h:"담당자",l:1,f:g=>`${g.manager} <span class="code">(${fmtN(g.n)}곳)</span>`},
+    {h:`전일건수(${md(DATA.prevBiz)})`,f:g=>fmtN(g.prev)},
+    {h:`대상건수(${md(DATA.ref)})`,f:g=>fmtN(g.cur)},
+    {h:"비중",f:g=>`${(g.share*100).toFixed(1)}% <span class="mgbar" style="width:${Math.round(g.share/maxShare*70)}px"></span>`},
+    {h:"전일대비",f:g=>pctCell(g.dod)},
+    {h:"전주대비",f:g=>pctCell(g.wow)},
+  ],DATA.managers);
+  const mt=DATA.managerTotal, trTot=document.createElement("tr"); trTot.className="tot";
+  trTot.innerHTML=`<td class="l">합계 <span class="code">(${fmtN(mt.n)}곳)</span></td>`
+    +`<td>${fmtN(mt.prev)}</td><td>${fmtN(mt.cur)}</td><td></td><td></td><td></td>`;
+  mgrTbl.appendChild(trTot);
+  cMgr.appendChild(mgrTbl);
+  app.appendChild(cMgr);
+
+  // 증감율 상/하위 (주문 접수 기준)
+  app.appendChild(E("h2",null,`주문 증감 상·하위 거래처 <span class="hint">주문 접수 건수 기준 · 전주 동요일 대비 · 증감 건수 순</span>`));
+  const box=E("div","grid two");
+  const cols=[
+    {h:"거래처",l:1,f:r=>lab(r)},
+    {h:`대상건수(${md(DATA.ref)})`,f:r=>fmtN(r.cur)},
+    {h:`전주건수(${md(DATA.wow)})`,f:r=>fmtN(r.prev)},
+    {h:"증감(건)",f:r=>deltaCell(r.delta)},
+    {h:"증감율",f:r=>pctCell(r.pct)},
+  ];
+  const mk=(title,list)=>{const c=E("div","card");
+    c.appendChild(E("div","legend",`<span class="sub">${title} · 주문 접수 건수 기준</span>`));
+    c.appendChild(tableEl(cols,list));return c;};
+  box.appendChild(mk("증가 상위 10",DATA.momUp));
+  box.appendChild(mk("감소 하위 10",DATA.momDown));
+  app.appendChild(box);
+}
+$("#reload").addEventListener("click",()=>location.reload());
+$("#theme").addEventListener("click",()=>{const c=document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme",c==="dark"?"light":"dark");});
+$("#pdf").addEventListener("click",()=>window.print());
+$("#exphtml").addEventListener("click",()=>{
+  // 현재 화면을 그대로 담은 자체완결 HTML(데이터·스타일·스크립트 인라인) 파일로 저장
+  const html="<!doctype html>\n"+document.documentElement.outerHTML;
+  const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=`${DATA.service}_대시보드_${DATA.ref}.html`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+render();
+</script></body></html>
