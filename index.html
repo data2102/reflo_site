@@ -358,6 +358,12 @@ a.job:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .maker strong{color:var(--ink)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "리플로 Reflo", "url": "https://refloworks.com/", "email": "reflo2026@naver.com", "sameAs": ["https://blog.naver.com/reflo2026", "https://www.instagram.com/reflo.note/"], "@id": "https://refloworks.com/#org"}, {"@type": "WebSite", "name": "리플로 · 작은 회사 운영 노트", "url": "https://refloworks.com/", "inLanguage": "ko", "publisher": {"@id": "https://refloworks.com/#org"}}]}</script>
+<style>.ds-hub-head h1{font-size:clamp(28px,3vw,40px);line-height:1.3}.ds-tile .pic img{object-position:top left}.mshot{display:none;margin:14px 0 6px}@media(max-width:860px){.mshot{display:block}.ds-hub-split>.ds-hub-shot:not(.mshot){display:none}}.hs{min-width:0}.hs-tabs{display:flex;gap:6px;margin-bottom:10px}.hs-tabs button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--border-strong);background:var(--surface);color:var(--text-secondary);border-radius:99px;padding:6px 14px;cursor:pointer}.hs-tabs button[aria-selected=true]{background:var(--text-primary);color:#fff;border-color:var(--text-primary)}
+.hs-view{position:relative;overflow:hidden;border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:#f2f4f6;aspect-ratio:4/3}.hs-track{display:flex;height:100%;transition:transform .45s ease}.hs-track figure{margin:0;flex:0 0 100%;height:100%;overflow:hidden}.hs-track img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.hs-arr{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(25,31,40,.55);color:#fff;font-size:24px;line-height:36px;cursor:pointer}.hs-arr.prev{left:10px}.hs-arr.next{right:10px}
+.hs-cap{margin-top:8px;font-size:var(--fs-footnote);color:var(--text-tertiary);text-align:center}
+@media(prefers-reduced-motion:reduce){.hs-track{transition:none}}
+@media(max-width:860px){.ds-hub-split{display:flex;flex-direction:column}.ds-hub-split>div:first-child{display:contents}.ds-hub-split h1{order:1}.ds-hub-split .ds-hub-eyebrow{order:0}.hs{order:2;margin:6px 0 10px}.ds-hub-split .ds-hub-eyebrow{align-self:flex-start}.ds-hub-split h1{margin-top:6px}.ds-hub-split>div:first-child>p{order:3}.ds-hub-split .ds-hub-cta{order:4}}</style>
 </head>
 
 <body>
@@ -377,21 +383,29 @@ a.job:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <main class="ds-hub" id="hub">
   <div class="ds-hub-head ds-hub-split">
     <div>
-      <span class="ds-hub-eyebrow">작은 회사의 반복 업무를 자동으로</span>
-      <h1>담당자가 바뀌어도, 매달 보고가 버튼 한 번에 나오게</h1>
+      <span class="ds-hub-eyebrow">작은 회사의 반복 업무를 맡아 자동으로 만들어 드려요</span>
+      <h1>담당자가 바뀌어도,<br>매달 보고가 버튼 한 번에 나오게</h1>
       <p>데이터만 넣으면 이상 신호, 숫자 카드, 추세 차트까지 한 화면에 나와요. 회사 자료와 양식에 맞춰 만들어 드려요.</p>
-      <p class="note">화면은 모두 예시 데이터예요 · 파일은 회사 밖으로 나가지 않아요 · <a href="tools/" data-track="main_tools_top">무료 양식·도구도 있어요</a></p>
+      <p class="note">예시 데이터로 만든 화면이에요 · 파일은 회사 밖으로 나가지 않아요 · <a href="tools/">무료 양식·도구</a>도 있어요</p>
       <div class="ds-hero-cta ds-hub-cta">
         <a class="ds-btn-pill primary" href="#contact" data-track="main_contact_top">맡기기 문의</a>
-        <a class="ds-btn-pill ghost" href="demo/daily.html" data-track="main_demo_top">예시 직접 열어 보기</a>
+        <a class="ds-btn-pill ghost" id="hsOpen" href="demo/daily.html" data-track="main_demo_top">예시 직접 열어 보기</a>
       </div>
     </div>
-    <a class="ds-hub-shot" href="demo/daily.html" data-track="hero_demo_daily">
-      <img src="img/hero-demo-daily.jpg" width="1800" height="2400" alt="일별 운영 대시보드 예시. 맨 위에 이상 신호, 그 아래 숫자 카드 네 개와 일별 추세선, 거래처 순위 표가 있다.">
-      <span>일별 운영 대시보드 · 예시 데이터 · 누르면 직접 열려요</span>
-    </a>
+    <div class="hs" id="hs" aria-roledescription="carousel" aria-label="만든 보고서 예시">
+      <div class="hs-tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-i="0">일별 운영</button><button role="tab" aria-selected="false" data-i="1">감소 추이</button><button role="tab" aria-selected="false" data-i="2">일일 현황</button>
+      </div>
+      <div class="hs-view"><div class="hs-track" id="hsTrack">
+        <figure><a href="demo/daily.html" data-track="hero_demo_daily" style="display:block;height:100%"><img src="img/hero-demo-daily.jpg" alt="일별 운영 대시보드 예시"></a></figure>
+        <figure><a href="demo/trend.html" data-track="hero_demo_trend" style="display:block;height:100%"><img src="img/hero-demo-trend.jpg" alt="거래처별 주문 감소 추이 예시"></a></figure>
+        <figure><a href="demo/status.html" data-track="hero_demo_status" style="display:block;height:100%"><img src="img/hero-demo-status.jpg" alt="일일 주문 현황 예시"></a></figure>
+      </div>
+      <button class="hs-arr prev" aria-label="이전">‹</button><button class="hs-arr next" aria-label="다음">›</button></div>
+      <p class="hs-cap">그림을 누르면 직접 열려요<br><span id="hsCap">이상 신호·숫자 카드·추세가 매일 아침 자동으로</span></p>
+    </div>
   </div>
-  <h2 class="ds-hub-sec">이런 순간, 있으셨죠 <small>누르면 그 순간에 바로 쓸 수 있는 것으로 가요</small></h2>
+  <h2 class="ds-hub-sec">이런 것도 만들어요 <small>그림은 실제로 나오는 화면이에요 · 누르면 바로 써 볼 수 있어요</small></h2>
   <label class="ds-hub-search"><i class="ti ti-search"></i><input id="hubQ" type="search" placeholder="찾기 (예: 인수인계, 합계, 주간)" autocomplete="off" aria-label="양식·도구·글 찾기"></label>
   <div class="ds-hub-chips" id="hubChips" role="group" aria-label="갈래">
     <button class="ds-hub-chip" data-c="" aria-pressed="true">전체</button><button class="ds-hub-chip" data-c="양식" aria-pressed="false">양식</button><button class="ds-hub-chip" data-c="도구" aria-pressed="false">도구</button><button class="ds-hub-chip" data-c="글" aria-pressed="false">글</button>
@@ -399,29 +413,29 @@ a.job:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   </div>
   <div class="ds-tiles" id="hubTiles">
     <a class="ds-tile" href="tools/handover/" data-track="hub_handover" data-cat="양식">
-      <div class="pic"><img src="img/card-01.jpg" alt="" loading="lazy" width="720" height="405"><span class="kind">양식</span></div>
-      <div class="txt"><b>직원이 갑자기 그만뒀는데 관리자 계정을 아무도 몰라요</b><span>업무 인수인계서 양식 · 엑셀</span></div></a>
+      <div class="pic"><img src="img/preview-handover-work.jpg" alt="" loading="lazy" width="720" height="405"><span class="kind">양식</span></div>
+      <div class="txt"><b>업무 인수인계서</b><span>직원이 갑자기 그만뒀는데 관리자 계정을 아무도 몰라요 · 엑셀 양식</span></div></a>
     <a class="ds-tile" href="tools/weekly/" data-track="hub_weekly" data-cat="도구">
-      <div class="pic"><img src="img/card-05.jpg" alt="" loading="lazy" width="720" height="405"><span class="kind">도구</span></div>
-      <div class="txt"><b>못 끝낸 일이 몇 주째 밀리는지 안 보여요</b><span>팀 업무 화면 · 바로 써 보기</span></div></a>
+      <div class="pic"><img src="img/weekly-screen.jpg" alt="" loading="lazy" width="720" height="405"><span class="kind">도구</span></div>
+      <div class="txt"><b>팀 업무 현황판</b><span>못 끝낸 일이 몇 주째 밀리는지 안 보여요 · 바로 써 보기</span></div></a>
     <a class="ds-tile" href="tools/audit/" data-track="hub_audit" data-cat="도구">
       <div class="pic"><img src="img/card-03.jpg" alt="" loading="lazy" width="720" height="405"><span class="kind">도구</span></div>
-      <div class="txt"><b>매주 손으로 만드는 이 파일, 자동화될까요?</b><span>내 파일, 자동화될까 · 검토는 무료</span></div></a>
+      <div class="txt"><b>자동화 가능 진단</b><span>매주 손으로 만드는 이 파일, 자동화될까요? · 검토 무료</span></div></a>
     <a class="ds-tile" href="https://blog.naver.com/reflo2026/224490472542" data-track="hub_blog_ops01" data-cat="글" target="_blank" rel="noopener">
       <div class="pic"><img src="img/card-04.jpg" alt="" loading="lazy" width="720" height="405"><span class="kind">글</span></div>
-      <div class="txt"><b>인수인계 안 하고 퇴사하면? 업무 인수인계는 평소에</b><span>운영 노트 · 블로그</span></div></a>
+      <div class="txt"><b>인수인계는 평소에</b><span>인수인계 안 하고 퇴사하면? · 블로그 글</span></div></a>
     <a class="ds-tile" href="tools/weekly-report/" data-track="hub_weekly_report" data-cat="양식">
-      <div class="pic plain"><i class="ti ti-report"></i><span class="kind new">양식</span></div>
-      <div class="txt"><b>주간보고를 매주 처음부터 다시 써요</b><span>주간 업무 보고 양식 · 엑셀</span></div></a>
+      <div class="pic"><img src="img/preview-weekly-report.jpg" alt="" loading="lazy"><span class="kind new">양식</span></div>
+      <div class="txt"><b>주간 업무 보고서</b><span>주간보고를 매주 처음부터 다시 써요 · 엑셀 양식</span></div></a>
     <a class="ds-tile" href="tools/merge/" data-track="hub_merge" data-cat="도구">
-      <div class="pic plain"><i class="ti ti-arrows-join"></i><span class="kind">도구</span></div>
-      <div class="txt"><b>여러 곳에서 온 파일을 합쳤더니 합계가 안 맞아요</b><span>엑셀 파일 합치기</span></div></a>
+      <div class="pic"><img src="img/mock-merge.png" alt="" loading="lazy"><span class="kind">도구</span></div>
+      <div class="txt"><b>엑셀 파일 합치기</b><span>여러 곳에서 온 파일을 합쳤더니 합계가 안 맞아요</span></div></a>
     <a class="ds-tile" href="free/yoy-report.xlsx" data-track="download_yoy" data-cat="양식">
-      <div class="pic plain"><i class="ti ti-table-down"></i><span class="kind">양식</span></div>
-      <div class="txt"><b>올해와 작년을 같은 기간끼리 비교하고 싶어요</b><span>전년 대비 실적표 · 엑셀</span></div></a>
+      <div class="pic"><img src="img/mock-yoy.png" alt="" loading="lazy"><span class="kind">양식</span></div>
+      <div class="txt"><b>전년 대비 실적표</b><span>올해와 작년을 같은 기간끼리 비교하고 싶어요 · 엑셀 양식</span></div></a>
     <a class="ds-tile" href="https://blog.naver.com/reflo2026/224486798004" data-track="hub_blog_11" data-cat="글" target="_blank" rel="noopener">
       <div class="pic plain"><i class="ti ti-notebook"></i><span class="kind">글</span></div>
-      <div class="txt"><b>합계는 4% 늘었는데, 한 곳이 66% 줄어 있었습니다</b><span>운영 노트 · 블로그</span></div></a>
+      <div class="txt"><b>합계만 보면 놓치는 것</b><span>합계는 4% 늘었는데, 한 곳이 66% 줄어 있었습니다 · 블로그 글</span></div></a>
     <a class="ds-tile" href="tools/" data-track="hub_tools_all" data-cat="양식 도구">
       <div class="pic plain"><i class="ti ti-layout-grid"></i><span class="kind">전체</span></div>
       <div class="txt"><b>무료 양식·도구 전부 보기</b><span>가입 없이 바로 써요</span></div></a>
@@ -523,6 +537,16 @@ document.getElementById("hubChips").addEventListener("click",function(e){var b=e
   [].forEach.call(this.querySelectorAll("[data-c]"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});run()});
 run()})();
 </script>
+
+<script>(function(){var r=document.getElementById('hs'),t=document.getElementById('hsTrack'),tabs=[].slice.call(r.querySelectorAll('[role=tab]')),cap=document.getElementById('hsCap'),
+caps=['이상 신호·숫자 카드·추세가 매일 아침 자동으로','거래처별로 언제부터 줄었는지 한눈에','채널별 접수·완료율, 기준을 넘으면 빨갛게'],i=0,auto=true,timer;
+function go(n){i=(n+3)%3;t.style.transform='translateX(-'+i*100+'%)';tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i)});cap.textContent=caps[i];document.getElementById('hsOpen').href=['demo/daily.html','demo/trend.html','demo/status.html'][i]}
+function stop(){auto=false;clearInterval(timer)}
+tabs.forEach(function(b){b.onclick=function(){stop();go(+b.dataset.i)}});
+r.querySelector('.prev').onclick=function(){stop();go(i-1)};r.querySelector('.next').onclick=function(){stop();go(i+1)};
+var sx=null;t.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});t.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40){stop();go(i+(d<0?1:-1))}sx=null});
+var paused=false;r.addEventListener('mouseenter',function(){paused=true});r.addEventListener('mouseleave',function(){paused=false});r.addEventListener('focusin',function(){paused=true});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){if(auto&&!paused&&!document.hidden)go(i+1)},6000);})();</script>
 <script src="/analytics.js"></script>
 </body>
 </html>
