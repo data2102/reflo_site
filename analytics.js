@@ -9,6 +9,13 @@ var 측정ID = "G-W7Y2V6YX6N";
 (function () {
   "use strict";
 
+  // 0) 어디서 왔는지 기억해 둔다 (12/13 — 문의 메일의 「어디서 보셨나요」에 미리 채움).
+  //    주소에 ?src=ig 처럼 붙어 온 값만, 이 브라우저 안에만. 서버로 보내지 않는다.
+  try {
+    var 출처 = new URLSearchParams(location.search).get("src");
+    if (출처 && /^[a-z0-9_-]{1,20}$/i.test(출처)) sessionStorage.setItem("reflo_src", 출처);
+  } catch (e) {}
+
   // 1) ID 를 아직 넣지 않았으면 여기서 멈춘다.
   //    자리표시자(G-XXXXXXXXXX)도 가짜로 본다. 숫자가 하나도 없으면 ID 가 아니다.
   if (!/^G-[A-Z0-9]{8,}$/.test(측정ID)) return;
