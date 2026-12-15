@@ -43,9 +43,13 @@
   .pact .cpb{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border:0;border-radius:var(--radius-pill);background:var(--accent-bg);color:var(--accent-strong);font:inherit;font-size:var(--fs-body);font-weight:var(--fw-bold);cursor:pointer}
   .pact .cpb:hover{background:var(--accent);color:var(--on-accent)}
   .pact .cpb:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
-  details.pd{margin-top:10px;border:1px solid var(--border);border-radius:var(--radius-lg);padding:10px 16px}
-  details.pd summary{cursor:pointer;font-size:var(--fs-caption);font-weight:var(--fw-semibold,600);color:var(--text-tertiary);min-height:24px;display:flex;align-items:center}
-  details.pd[open] summary{margin-bottom:12px}
+  details.pd{margin-top:10px;border:1px solid var(--border);border-radius:var(--radius-lg);padding:0 16px}
+  details.pd[open]{padding-bottom:16px}
+  details.pd summary{cursor:pointer;font-size:var(--fs-body);font-weight:var(--fw-medium);color:var(--text-secondary);min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+  details.pd summary::-webkit-details-marker{display:none}
+  details.pd summary .ti{flex:none;transition:transform var(--dur-fast)}
+  details.pd[open] summary .ti{transform:rotate(180deg)}
+  details.pd[open] summary{margin-bottom:8px}
   details.pd .pbox pre{padding:0}
   details.pd .pbox{padding-top:18px}
   .list{max-width:760px;margin:0 auto;padding:8px 20px 72px}
@@ -54,19 +58,75 @@
   .pc .no{flex:none;font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:var(--fw-bold);
     color:var(--accent-strong);background:var(--accent-bg);border-radius:var(--radius-sm);padding:5px 9px;margin-top:2px}
   .pc h2{margin:0;font-size:var(--fs-heading);font-weight:var(--fw-bold);letter-spacing:var(--ls-tight)}
-  .pc .when{margin:3px 0 0;font-size:var(--fs-caption);color:var(--text-tertiary)}
+  .pc .when{margin:4px 0 0;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-secondary)}
   .pbox{position:relative;background:var(--surface-sunken);border-radius:var(--radius-lg);padding:18px 20px}
   .pbox pre{margin:0;white-space:pre-wrap;word-break:keep-all;font-family:var(--font-sans);
-    font-size:var(--fs-caption);line-height:1.8;color:var(--text-primary);padding-right:64px}
+    font-size:var(--fs-body);line-height:1.8;color:var(--text-primary);padding-right:64px}
   .cp{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:5px;height:32px;padding:0 12px;
     border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--surface);
     font:inherit;font-size:var(--fs-footnote);color:var(--text-secondary);cursor:pointer}
   .cp:hover{border-color:var(--accent);color:var(--accent-strong)}
   .cp:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
-  .pc h3{display:flex;align-items:center;gap:6px;margin:16px 0 6px;font-size:var(--fs-caption);
+  .pc h3{display:flex;align-items:center;gap:6px;margin:20px 0 6px;font-size:var(--fs-body);
     font-weight:var(--fw-bold);color:var(--success-strong)}
   .pc ul{margin:0;padding-left:19px;font-size:var(--fs-body);line-height:1.8;color:var(--text-secondary)}
   @media(max-width:560px){.pbox pre{padding-right:0;padding-top:34px}}
+  .fill{background:var(--warning-bg);color:inherit;border-radius:4px;padding:2px 3px;margin:0 -3px;box-shadow:inset 0 -2px var(--warning);
+    -webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .todo{margin:0 0 12px;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-secondary)}
+  .todo b{display:inline-block;margin-right:6px;padding:0 8px;border-radius:var(--radius-sm);background:var(--warning-bg);
+    color:var(--warning-strong);font-weight:var(--fw-bold)}
+  .todo span{white-space:nowrap}
+  .todo.none b{background:var(--success-bg);color:var(--success-strong)}
+  .without{word-break:keep-all;text-wrap:pretty;margin:0 0 12px;padding:12px 16px;border-radius:var(--radius-md);background:var(--surface-sunken);
+    font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-secondary)}
+  .without b{display:block;color:var(--text-primary);font-weight:var(--fw-bold)}
+  .without .see{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;margin-bottom:-12px}
+  .without a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}
+  .ds-feature-card[id]{scroll-margin-top:16px}
+  .ds-feature-card:target{border-color:var(--accent);box-shadow:var(--shadow-focus)}
+</style>
+<style>
+
+.ba{margin:0 0 14px}
+.ba .ask{font-size:var(--fs-caption);color:var(--text-tertiary);margin:0 0 8px;word-break:keep-all}
+.ba .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ba .side{border-radius:var(--radius-md);padding:12px 12px 14px;background:var(--surface);border:1px solid var(--border-strong);font-size:var(--fs-caption);line-height:1.6;color:var(--text-secondary);word-break:keep-all}
+.ba .side.bad{background:var(--danger-bg);border-color:transparent}
+.ba .side.good{background:var(--success-bg);border-color:transparent}
+.ba .tag{display:block;font-size:var(--fs-footnote);font-weight:var(--fw-bold);margin-bottom:6px}
+.ba .bad .tag{color:var(--danger-strong)}.ba .good .tag{color:var(--success-strong)}
+.ba .row{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed rgba(0,0,0,.12);padding:3px 0}
+.ba .hl{background:var(--surface);border-radius:4px;padding:0 4px;font-weight:var(--fw-bold);color:var(--text-primary)}
+.ba .bad .hl{box-shadow:inset 0 0 0 2px var(--danger)}.ba .good .hl{box-shadow:inset 0 0 0 2px var(--success)}
+.ba .res{display:block;margin-top:8px;font-weight:var(--fw-bold);color:var(--text-primary)}
+.ba .src{margin:8px 0 0;font-size:var(--fs-footnote);color:var(--text-tertiary)}
+/* B: 한 장 이야기 */
+.story{margin:22px 0 0;border:1px solid var(--border);border-radius:var(--radius-xl);padding:18px;background:var(--surface)}
+.story h3{margin:0 0 4px;font-size:var(--fs-heading);font-weight:var(--fw-bold);letter-spacing:var(--ls-tight)}
+.story .sub{margin:0 0 14px;font-size:var(--fs-body);color:var(--text-secondary)}
+.bub{max-width:88%;padding:10px 14px;border-radius:16px;font-size:var(--fs-body);line-height:1.55;margin:0 0 8px;word-break:keep-all}
+.bub.me{margin-left:auto;background:var(--accent-strong);color:var(--on-accent);border-bottom-right-radius:4px}
+.bub.ai{background:var(--surface-sunken);color:var(--text-primary);border-bottom-left-radius:4px;border:1px solid var(--border)}
+.lane{display:grid;grid-template-columns:1fr;gap:10px;margin-top:6px}
+.lane .lbl{font-size:var(--fs-caption);font-weight:var(--fw-bold);margin:6px 0 4px}
+.lane .bad .lbl{color:var(--danger-strong)}.lane .good .lbl{color:var(--success-strong)}
+.mk{border-radius:4px;padding:0 3px}.bad .mk{background:var(--danger-bg);box-shadow:inset 0 -2px var(--danger)}.good .mk{background:var(--success-bg);box-shadow:inset 0 -2px var(--success)}
+.story .src{margin:10px 0 0;font-size:var(--fs-footnote);color:var(--text-tertiary)}
+/* C: 받는 결과 미리보기 */
+.got{margin:0 0 14px;border-radius:var(--radius-lg);background:var(--surface-sunken);padding:14px}
+.got .gt{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--success-strong)}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dash div{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;font-size:var(--fs-footnote);color:var(--text-tertiary)}
+.dash b{display:block;font-size:var(--fs-title);color:var(--text-primary);letter-spacing:var(--ls-tight);line-height:1.2}
+.dash .w{grid-column:1/-1;background:var(--danger-bg);border-color:transparent}.dash .w b{color:var(--danger-strong)}
+.dash .ok{grid-column:1/-1;background:var(--success-bg);border-color:transparent;color:var(--success-strong);font-weight:var(--fw-bold)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cols div{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;font-size:var(--fs-footnote);line-height:1.6;color:var(--text-secondary);word-break:keep-all}
+.cols b{display:block;font-size:var(--fs-caption);color:var(--text-primary);margin-bottom:4px}
+.got .q{font-size:var(--fs-caption);line-height:1.7;color:var(--text-secondary);background:var(--surface);border-radius:var(--radius-sm);padding:10px 12px;border:1px solid var(--border)}
+.got .q b{color:var(--text-primary)}
+.got .src{margin:8px 0 0;font-size:var(--fs-footnote);color:var(--text-tertiary)}
 </style>
 </head>
 <body>
@@ -104,6 +164,11 @@
   </div>
   <article class="pc" id="base" style="margin-top:20px">
     <header><div><h2>먼저 넣어 두는 네 줄</h2><p class="when">어떤 일을 시키든 대화 맨 처음에. 빈칸을 그럴듯하게 채우지 않게 해요</p></div></header>
+  <div class="ba"><p class="ask">부탁: 의자 30개·책상 15개 견적 회신 메일 (의자 단가만 알려 줌)</p><div class="two">
+<div class="side bad"><span class="tag">네 줄 없이</span><div class="row">책상 15개 <span>[책상 단가]</span></div><div class="row">합계 <span class="hl">VAT 별도</span></div><span class="res">부가세를 별도로 정해 버림</span></div>
+<div class="side good"><span class="tag">네 줄 넣고</span><div class="row">책상 15개 <span>[확인 필요]</span></div><div class="row">부가세 <span class="hl">[확인 필요]</span></div><span class="res">맨 아래에 질문 3개로 물음</span></div>
+</div><p class="src">12월 9일 시험 기록 · 가벼운 모델 · 답 일부를 그대로 옮김</p></div>
+  <p class="todo none"><b>바꿀 곳 없음</b> 그대로 붙여 넣어요</p>
     <div class="pbox"><pre id="t0">지금부터 내 업무를 도울 때 이 규칙을 지켜 줘.
 1. 내가 주지 않은 이름·날짜·숫자·조건(포함 여부, 범위, 약속)은 정하지 마. 그 자리에 [확인 필요]라고 적어.
 2. 결과물을 먼저 주고, [확인 필요]는 맨 아래에 답하기 쉬운 질문으로 모아 줘. 질문은 중요한 것 3개까지.
@@ -114,6 +179,10 @@
   </article>
   <article class="pc" id="pick" style="margin-top:20px">
     <header><div><h2>맡길 일 세 칸으로 나누기</h2><p class="when">무엇을 AI에게 맡길지 모를 때. 이번 주에 한 일을 적어 넣으면 수식 · AI · 내가 할 일로 나눠요</p></div></header>
+  <div class="got"><p class="gt"><i class="ti ti-checks"></i> 이 문장으로 받는 답의 모양</p><div class="cols">
+<div><b>1) 수식</b>합계 · 만료일 · 집계</div><div><b>2) AI 초안</b>읽고 골라야 하는 일</div><div><b>3) 내가</b>할인 승인 · 업체 선정 · 환불 결정</div></div>
+<p class="src">12월 14일 · 업무 목록 세 가지로 여섯 번 시험, 여섯 번 모두 이렇게 나눔</p></div>
+  <p class="todo"><b>바꿀 곳 1군데</b> <span>이번 주에 한 일</span></p>
     <div class="pbox"><pre id="tpick">아래는 내가 이번 주에 한 일이야. 하나씩 세 칸으로 나눠 줘.
 1) 순서와 규칙이 늘 같은 일: 엑셀 수식이나 매크로로 할 것
 2) 읽고 골라야 하는 일: AI에게 초안을 맡길 것
@@ -121,12 +190,17 @@
 나눈 이유를 한 줄씩 적고, 정보가 모자라면 짐작하지 말고 물어봐.
 2)에서 이번 주에 두 번 넘게 한 일 하나만 골라서, 결과가 맞는지 내가 확인할 방법도 적어 줘.
 
-〔여기에 한 일을 줄마다 적기〕</pre>
+<mark class="fill">〔여기에 한 일을 줄마다 적기〕</mark></pre>
     <button type="button" class="cp" data-cp="tpick"><i class="ti ti-copy"></i> 복사</button></div>
     <ul style="margin-top:12px"><li>12월 14일에 업무 목록 세 가지(영업 지원, 총무, 고객 응대)로 여섯 번 시험했어요. 여섯 번 모두 합계 · 만료일 · 집계는 수식으로, 할인 승인 · 업체 선정 · 환불 결정은 사람이 할 일로 나눴어요.</li><li>몇 번 했는지 적지 않으면 짐작하지 않고 물어봐요. 한 일 옆에 횟수를 같이 적으면 한 번에 끝나요.</li><li>1)로 나온 일이 바로 엑셀 자동화로 맡길 수 있는 일이에요.</li></ul>
   </article>
   <article class="pc" id="handoff" style="margin-top:20px">
     <header><div><h2>새 대화로 넘기는 문장</h2><p class="when">대화가 길어져 답이 느려지거나, 정한 걸 자꾸 놓칠 때. 하던 대화에 보내고, 나온 답을 새 대화에 붙여 넣어요</p></div></header>
+  <div class="ba"><p class="ask">새 대화에 붙여 넣고 「거래처 한 곳 이용료」를 알려 줬을 때</p><div class="two">
+<div class="side bad"><span class="tag">셋째 줄 없이</span>정리 다섯 줄만 넘어감<span class="res">확정한 메일을 <span class="hl">처음부터 새로</span> 씀</span></div>
+<div class="side good"><span class="tag">셋째 줄 넣고</span>확정한 메일 글이 맨 아래에 붙음<span class="res">그 메일에 <span class="hl">이름·금액만</span> 넣음</span></div>
+</div><p class="src">12월 14일 Claude 웹 시험 기록</p></div>
+  <p class="todo none"><b>바꿀 곳 없음</b> 그대로 붙여 넣어요</p>
     <div class="pbox"><pre id="thandoff">이 대화를 새 대화로 넘기려고 해.
 끝난 것 / 정한 것과 이유 / 남은 것 / 다음에 할 첫 일 / 다시 올릴 파일을 한 줄씩 정리해 줘.
 확정한 글은 맨 아래에 그대로 붙여 줘.
@@ -136,6 +210,11 @@
   </article>
   <article class="pc" id="q5" style="margin-top:20px">
     <header><div><h2>질문 5개로 대시보드 만들기</h2><p class="when">매일 보는 표를 한 장짜리 보고 화면으로 만들고 싶을 때. 그래프부터 고르지 말고, 매일 묻는 질문 다섯 개부터 정해요</p></div></header>
+  <div class="got"><p class="gt"><i class="ti ti-checks"></i> 이 문장으로 받은 화면 (예시 자료)</p><div class="dash">
+<div class="w">1 어디가 이상해?<b>늘봄상회 -65%</b></div><div>2 어제 몇 건?<b>960건</b></div><div>3 평소엔?<b>하루 900건</b></div>
+<div>4 어디가 많아?<b>햇살상사 244</b></div><div>5 누가 맡았어?<b>이도현</b></div><div class="ok">합계 확인 18,902건 = 원본</div></div>
+<p class="src">12월 14일 · 받은 수식을 엑셀에 넣어 직접 계산한 값</p></div>
+  <p class="todo"><b>바꿀 곳 2군데</b> <span>내 표의 시트와 열 이름</span> · <span>엑셀 버전</span></p>
     <div class="pbox"><pre id="tq5">아래 질문 5개에 답하는 한 장짜리 보고 화면을 엑셀로 만들려고 해.
 1. 어디가 이상해? (지난주 같은 요일보다 30% 넘게 늘거나 준 거래처)
 2. 어제 몇 건이야?
@@ -143,9 +222,9 @@
 4. 어디가 많아? (어제 많은 순서로 거래처 4곳)
 5. 누가 맡았어? (1번에서 나온 거래처의 담당자)
 
-[자료] &#x27;자료&#x27; 시트, 1행이 머리글이야. 열: A 날짜, B 거래처, C 담당자, D 건수
+[자료] <mark class="fill">&#x27;자료&#x27; 시트, 1행이 머리글이야. 열: A 날짜, B 거래처, C 담당자, D 건수</mark>
 건수는 건수 열을 더한 값이야. 어제는 자료에 있는 가장 최근 날짜로 봐 줘.
-[엑셀 버전] 엑셀 2016
+[엑셀 버전] <mark class="fill">엑셀 2016</mark>
 
 질문마다 칸 하나씩, 놓을 자리와 쓸 수식을 순서대로 알려 줘.
 계산용 시트는 새로 만들어도 돼. 애매한 건 네가 정하고 무엇으로 정했는지 적어 줘.
@@ -160,18 +239,20 @@
 <main class="list">
 <article class="pc" id="p1">
   <header><span class="no">01</span><div><h2>조건에 맞는 것만 더하는 수식</h2><p class="when">거래처별·월별 합계처럼 조건이 붙은 합계를 낼 때</p></div></header>
+  <div class="without"><b>「자료가 늘어나도 수식을 고치지 않게 해 줘」가 없으면</b>나중에 넣은 줄이 합계에서 조용히 빠질 수 있어요.<span class="see">자주 틀리는 곳 <a href="#w2">범위의 끝이 빠져요</a></span></div>
+  <p class="todo"><b>바꿀 곳 3군데</b> <span>내 표 모양</span> · <span>낼 칸과 기간</span> · <span>엑셀 버전</span></p>
   <div class="pact"><button type="button" class="cpb" data-cp="t1" data-label="AI 문장 복사"><i class="ti ti-copy"></i> AI 문장 복사</button></div>
-  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것</summary>
+  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것 <i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
   <div class="pbox"><pre id="t1">엑셀 수식을 만들어 줘.
 
-[자료] 시트 이름은 「원본」이고 1행이 머리글이야.
-A열 날짜, B열 거래처, C열 금액. 자료는 2행부터 아래로 계속 늘어나.
+[자료] <mark class="fill">시트 이름은 「원본」이고 1행이 머리글이야.
+A열 날짜, B열 거래처, C열 금액.</mark> 자료는 2행부터 아래로 계속 늘어나.
 
-[원하는 것] 「요약」 시트 A2에 거래처 이름이 있을 때,
-그 거래처의 2026년 10월 금액 합계를 B2에 내고 싶어.
+[원하는 것] <mark class="fill">「요약」 시트 A2에 거래처 이름이 있을 때,
+그 거래처의 2026년 10월 금액 합계를 B2에</mark> 내고 싶어.
 
 [조건]
-- 내 엑셀은 〔버전: 예) 엑셀 2016〕이야. 이 버전에 없는 함수는 쓰지 마.
+- 내 엑셀은 <mark class="fill">〔버전: 예) 엑셀 2016〕</mark>이야. 이 버전에 없는 함수는 쓰지 마.
 - 자료가 늘어나도 수식을 고치지 않게 해 줘.
 - 수식 한 줄과, 각 부분이 무슨 뜻인지 한 줄씩만 설명해 줘.</pre>
 </div>
@@ -180,11 +261,13 @@ A열 날짜, B열 거래처, C열 금액. 자료는 2행부터 아래로 계속 
   </details>
 </article><article class="pc" id="p2">
   <header><span class="no">02</span><div><h2>남이 만든 수식 풀이</h2><p class="when">인수인계받은 파일의 긴 수식이 무엇을 하는지 모를 때</p></div></header>
+  <div class="without"><b>「추측한 부분은 추측이라고 표시해 줘」가 없으면</b>짐작한 설명도 확실한 설명처럼 읽혀요.<span class="see">자주 틀리는 곳 <a href="#w5">모르는 것을 물어보지 않고 정해요</a></span></div>
+  <p class="todo"><b>바꿀 곳 1군데</b> <span>궁금한 수식</span></p>
   <div class="pact"><button type="button" class="cpb" data-cp="t2" data-label="AI 문장 복사"><i class="ti ti-copy"></i> AI 문장 복사</button></div>
-  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것</summary>
+  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것 <i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
   <div class="pbox"><pre id="t2">아래 엑셀 수식이 무엇을 하는지 설명해 줘.
 
-〔수식을 그대로 붙여 넣기〕
+<mark class="fill">〔수식을 그대로 붙여 넣기〕</mark>
 
 - 안쪽부터 바깥쪽으로, 한 단계씩 풀어서 설명해 줘.
 - 이 수식이 틀린 값을 낼 수 있는 경우가 있으면 알려 줘.
@@ -196,20 +279,22 @@ A열 날짜, B열 거래처, C열 금액. 자료는 2행부터 아래로 계속 
   </details>
 </article><article class="pc" id="p3">
   <header><span class="no">03</span><div><h2>여러 파일을 합치는 매크로</h2><p class="when">매달 같은 폴더의 파일들을 한 장으로 모을 때</p></div></header>
+  <div class="without"><b>「열은 위치가 아니라 머리글 이름으로 맞춰 줘」가 없으면</b>열 순서가 다른 파일에서 금액 칸에 다른 값이 들어갈 수 있어요.<span class="see">자주 틀리는 곳 <a href="#w5">모르는 것을 물어보지 않고 정해요</a></span></div>
+  <p class="todo"><b>바꿀 곳 2군데</b> <span>내 파일의 머리글</span> · <span>빼야 할 줄의 글자</span></p>
   <div class="pact"><button type="button" class="cpb" data-cp="t3" data-label="AI 문장 복사"><i class="ti ti-copy"></i> AI 문장 복사</button></div>
-  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것</summary>
+  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것 <i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
   <div class="pbox"><pre id="t3">엑셀 VBA 매크로를 만들어 줘.
 
 [하는 일] 한 폴더 안의 모든 .xlsx 파일의 첫 시트를 읽어서
 새 시트 한 장에 아래로 이어 붙여.
 
 [자료] 파일마다 1행이 머리글이야. 그런데 열 순서가 파일마다 다를 수 있어.
-머리글 예: 날짜, 거래처, 금액, 담당
+머리글 예: <mark class="fill">날짜, 거래처, 금액, 담당</mark>
 
 [조건]
 - 열은 위치가 아니라 머리글 이름으로 맞춰 줘.
 - 어떤 파일에만 있는 열은 버리지 말고 오른쪽에 새 열로 넣어 줘.
-- A열에 「합계」「소계」가 들어 있는 줄은 가져오지 마.
+- <mark class="fill">A열에 「합계」「소계」</mark>가 들어 있는 줄은 가져오지 마.
 - 마지막 열에 어느 파일에서 왔는지 파일 이름을 적어 줘.
 - 끝나면 파일별로 몇 줄을 가져왔고 몇 줄을 뺐는지 메시지로 보여 줘.
 - 원본 파일은 절대 고치지 마. 읽기만 해.
@@ -220,12 +305,14 @@ A열 날짜, B열 거래처, C열 금액. 자료는 2행부터 아래로 계속 
   </details>
 </article><article class="pc" id="p4">
   <header><span class="no">04</span><div><h2>같은데 다르게 적힌 것 찾기</h2><p class="when">「서울」「서울시」, 「(주)한빛」「한빛」처럼 표기가 흔들릴 때</p></div></header>
+  <div class="without"><b>「합쳐지면 안 되는 것이 합쳐질 위험이 있으면 예를 들어 알려 줘」가 없으면</b>다른 회사가 한 이름으로 묶여도 모르고 지나갈 수 있어요.<span class="see">자주 틀리는 곳 <a href="#w5">모르는 것을 물어보지 않고 정해요</a></span></div>
+  <p class="todo"><b>바꿀 곳 2군데</b> <span>이름이 든 열과 예시</span> · <span>엑셀 버전</span></p>
   <div class="pact"><button type="button" class="cpb" data-cp="t4" data-label="AI 문장 복사"><i class="ti ti-copy"></i> AI 문장 복사</button></div>
-  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것</summary>
+  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것 <i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
   <div class="pbox"><pre id="t4">엑셀에서 표기가 다르게 적힌 같은 값을 찾고 싶어.
 
-[자료] B열에 거래처 이름이 2행부터 있어. 예시:
-(주)한빛상사 / 한빛상사 / 한빛 상사 / 한빛상사(주) / 대성유통 / 대성 유통
+[자료] <mark class="fill">B열에 거래처 이름이 2행부터 있어. 예시:
+(주)한빛상사 / 한빛상사 / 한빛 상사 / 한빛상사(주) / 대성유통 / 대성 유통</mark>
 
 [원하는 것]
 1. 같은 거래처로 볼 만한 것끼리 묶는 기준을 먼저 제안해 줘.
@@ -235,18 +322,20 @@ A열 날짜, B열 거래처, C열 금액. 자료는 2행부터 아래로 계속 
 [조건]
 - 원래 이름 열은 지우지 않아. 정리한 이름은 새 열에 만들어.
 - 네 기준으로 합쳐지면 안 되는 것이 합쳐질 위험이 있으면 예를 들어 알려 줘.
-- 내 엑셀은 〔버전〕이야.</pre>
+- 내 엑셀은 <mark class="fill">〔버전〕</mark>이야.</pre>
 </div>
   <h3><i class="ti ti-checks"></i> 받은 뒤에 확인할 것</h3>
   <ul><li>정리한 이름 기준으로 묶었을 때 한 묶음에 든 원래 이름들을 눈으로 훑어요. 다른 회사가 섞이면 기준이 너무 느슨한 거예요.</li><li>정리 전후의 금액 합계가 같은지 봐요. 이름을 고쳤을 뿐이라 합계는 변하면 안 돼요.</li><li>합칠지 말지는 사람이 정해요. 「한빛상사」와 「한빛물산」은 다른 회사일 수 있어요.</li></ul>
   </details>
 </article><article class="pc" id="p5">
   <header><span class="no">05</span><div><h2>전년 대비, 같은 기간끼리</h2><p class="when">해가 끝나기 전에 작년과 비교하는 표를 만들 때</p></div></header>
+  <div class="without"><b>「반드시 같은 기간끼리 비교해 줘」가 없으면</b>작년 전체와 비교해서, 그대로인 거래처도 줄어든 것처럼 나올 수 있어요.<span class="see">자주 틀리는 곳 <a href="#w5">모르는 것을 물어보지 않고 정해요</a></span></div>
+  <p class="todo"><b>바꿀 곳 2군데</b> <span>내 표 모양</span> · <span>엑셀 버전</span></p>
   <div class="pact"><button type="button" class="cpb" data-cp="t5" data-label="AI 문장 복사"><i class="ti ti-copy"></i> AI 문장 복사</button></div>
-  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것</summary>
+  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것 <i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
   <div class="pbox"><pre id="t5">엑셀 수식을 만들어 줘.
 
-[자료] 「원본」 시트. A열 날짜, B열 거래처, C열 금액. 2행부터.
+[자료] <mark class="fill">「원본」 시트. A열 날짜, B열 거래처, C열 금액. 2행부터.</mark>
 올해 자료는 아직 연말까지 없어. 오늘 기준 마지막 날짜까지만 있어.
 
 [원하는 것] 거래처별로
@@ -258,24 +347,26 @@ A열 날짜, B열 거래처, C열 금액. 자료는 2행부터 아래로 계속 
 - 작년 전체와 비교하면 안 돼. 반드시 같은 기간끼리 비교해 줘.
 - 마지막 날짜는 내가 적지 않아도 자료에서 알아서 찾게 해 줘.
 - 작년 실적이 0인 거래처는 증감률 대신 「신규」라고 나오게 해 줘.
-- 내 엑셀은 〔버전〕이야.</pre>
+- 내 엑셀은 <mark class="fill">〔버전〕</mark>이야.</pre>
 </div>
   <h3><i class="ti ti-checks"></i> 받은 뒤에 확인할 것</h3>
   <ul><li>수식 안에 작년 12월 31일이 들어 있지 않은지 봐요. 들어 있으면 작년 전체와 비교한 거예요.</li><li>작년 합계를 필터로 직접 더해 봐요. 날짜 필터를 1월 1일부터 작년의 같은 날까지로 걸어요.</li><li>아무 변화가 없는 거래처가 -17% 안팎으로 나오면 기간이 어긋난 거예요 (10개월 ÷ 12개월).</li></ul>
   </details>
 </article><article class="pc" id="p6">
   <header><span class="no">06</span><div><h2>한 칸에 든 것을 여러 칸으로 나누기</h2><p class="when">주소, 이름과 직급, 코드와 품명이 한 칸에 붙어 있을 때</p></div></header>
+  <div class="without"><b>「없는 함수는 쓰지 마」가 없으면</b>내 엑셀에 없는 함수로 답해서 수식이 돌아가지 않을 수 있어요.<span class="see">자주 틀리는 곳 <a href="#w1">내 엑셀에 없는 함수를 써요</a></span></div>
+  <p class="todo"><b>바꿀 곳 4군데</b> <span>값이 든 열</span> · <span>예시 5줄</span> · <span>나눌 칸 이름</span> · <span>엑셀 버전</span></p>
   <div class="pact"><button type="button" class="cpb" data-cp="t6" data-label="AI 문장 복사"><i class="ti ti-copy"></i> AI 문장 복사</button></div>
-  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것</summary>
+  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것 <i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
   <div class="pbox"><pre id="t6">엑셀에서 한 칸의 글자를 여러 칸으로 나누고 싶어.
 
-[자료] A열에 이런 값이 있어. 실제 예시 5개:
-〔예시 5줄을 그대로 붙여 넣기. 모양이 다른 것도 일부러 섞어서〕
+[자료] <mark class="fill">A열</mark>에 이런 값이 있어. 실제 예시 5개:
+<mark class="fill">〔예시 5줄을 그대로 붙여 넣기. 모양이 다른 것도 일부러 섞어서〕</mark>
 
-[원하는 것] 이걸 〔나눌 칸 이름들: 예) 시도 / 시군구 / 나머지 주소〕로 나누고 싶어.
+[원하는 것] 이걸 <mark class="fill">〔나눌 칸 이름들: 예) 시도 / 시군구 / 나머지 주소〕</mark>로 나누고 싶어.
 
 [조건]
-- 내 엑셀은 〔버전〕이야. 없는 함수는 쓰지 마.
+- 내 엑셀은 <mark class="fill">〔버전〕</mark>이야. 없는 함수는 쓰지 마.
 - 위 예시 5개에 수식을 적용하면 각각 어떻게 나오는지 표로 보여 줘.
 - 네 수식으로 제대로 안 나뉘는 모양이 있으면 어떤 모양인지 알려 줘.</pre>
 </div>
@@ -284,15 +375,17 @@ A열 날짜, B열 거래처, C열 금액. 자료는 2행부터 아래로 계속 
   </details>
 </article><article class="pc" id="p7">
   <header><span class="no">07</span><div><h2>전·후 파일로 규칙 찾기</h2><p class="when">손으로 고친 순서를 말로 설명하기 어려울 때</p></div></header>
+  <div class="without"><b>「내가 답하기 전에는 매크로나 수식을 만들지 마」가 없으면</b>확실하지 않은 규칙을 짐작으로 정하고 만들 수 있어요.<span class="see">자주 틀리는 곳 <a href="#w5">모르는 것을 물어보지 않고 정해요</a></span></div>
+  <p class="todo"><b>바꿀 곳 2군데</b> <span>고치기 전 3줄</span> · <span>고친 뒤 3줄</span></p>
   <div class="pact"><button type="button" class="cpb" data-cp="t7" data-label="AI 문장 복사"><i class="ti ti-copy"></i> AI 문장 복사</button></div>
-  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것</summary>
+  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것 <i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
   <div class="pbox"><pre id="t7">내가 엑셀에서 손으로 하던 정리 작업을 규칙으로 정리해 줘.
 
 [고치기 전] 머리글과 예시 3줄:
-〔붙여 넣기〕
+<mark class="fill">〔붙여 넣기〕</mark>
 
 [고친 뒤] 같은 3줄이 이렇게 됐어:
-〔붙여 넣기〕
+<mark class="fill">〔붙여 넣기〕</mark>
 
 [원하는 것]
 1. 무엇이 어떻게 바뀌었는지 규칙을 번호로 적어 줘.
@@ -305,37 +398,41 @@ A열 날짜, B열 거래처, C열 금액. 자료는 2행부터 아래로 계속 
   </details>
 </article><article class="pc" id="p8">
   <header><span class="no">08</span><div><h2>집계표 짜기</h2><p class="when">피벗으로 뽑을지 수식으로 뽑을지부터 막힐 때</p></div></header>
+  <div class="without"><b>「매달 자료를 붙여 넣으면 표가 따라 바뀌게 하는 방법도 알려 줘」가 없으면</b>범위가 고정된 채로 남아 새 자료가 조용히 빠질 수 있어요.<span class="see">자주 틀리는 곳 <a href="#w2">범위의 끝이 빠져요</a></span></div>
+  <p class="todo"><b>바꿀 곳 4군데</b> <span>내 표 모양</span> · <span>줄 수</span> · <span>보고 싶은 것</span> · <span>엑셀 버전</span></p>
   <div class="pact"><button type="button" class="cpb" data-cp="t8" data-label="AI 문장 복사"><i class="ti ti-copy"></i> AI 문장 복사</button></div>
-  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것</summary>
+  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것 <i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
   <div class="pbox"><pre id="t8">엑셀 집계표를 어떻게 만들지 알려 줘.
 
-[자료] 「원본」 시트. 머리글: 날짜, 지점, 담당자, 거래처, 금액. 약 〔줄 수〕줄.
+[자료] <mark class="fill">「원본」 시트. 머리글: 날짜, 지점, 담당자, 거래처, 금액.</mark> 약 <mark class="fill">〔줄 수〕</mark>줄.
 
 [보고 싶은 것]
-- 지점별 · 월별 금액 합계
-- 지점마다 금액이 큰 거래처 3곳
+<mark class="fill">- 지점별 · 월별 금액 합계
+- 지점마다 금액이 큰 거래처 3곳</mark>
 
 [조건]
 - 피벗 테이블로 하는 방법을 눌러야 할 메뉴 순서대로 알려 줘.
 - 매달 자료를 붙여 넣으면 표가 따라 바뀌게 하는 방법도 알려 줘.
 - 피벗으로 안 되는 부분이 있으면 그 부분만 수식으로 알려 줘.
-- 내 엑셀은 〔버전〕이야. 메뉴 이름은 한글판 기준으로 적어 줘.</pre>
+- 내 엑셀은 <mark class="fill">〔버전〕</mark>이야. 메뉴 이름은 한글판 기준으로 적어 줘.</pre>
 </div>
   <h3><i class="ti ti-checks"></i> 받은 뒤에 확인할 것</h3>
   <ul><li>집계표의 총합계가 원본 금액 열의 합계와 같은지 봐요. 가장 먼저 볼 숫자예요.</li><li>새 자료를 붙여 넣은 뒤 「새로 고침」을 눌렀을 때 새 줄이 들어오는지 봐요. 범위가 고정돼 있으면 조용히 빠져요.</li><li>지점 이름이 「강남」「강남점」으로 갈려 두 줄이 되지 않았는지 봐요.</li></ul>
   </details>
 </article><article class="pc" id="p9">
   <header><span class="no">09</span><div><h2>매크로 오류 고치기</h2><p class="when">받은 매크로가 멈추거나 이상한 결과를 낼 때</p></div></header>
+  <div class="without"><b>「내가 말하지 않은 부분은 바꾸지 마」가 없으면</b>잘 되던 부분까지 바뀌어도 모르고 지나갈 수 있어요.<span class="see">자주 틀리는 곳 <a href="#w5">모르는 것을 물어보지 않고 정해요</a></span></div>
+  <p class="todo"><b>바꿀 곳 4군데</b> <span>오류 메시지</span> · <span>멈춘 줄</span> · <span>전체 코드</span> · <span>언제 나는지</span></p>
   <div class="pact"><button type="button" class="cpb" data-cp="t9" data-label="AI 문장 복사"><i class="ti ti-copy"></i> AI 문장 복사</button></div>
-  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것</summary>
+  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것 <i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
   <div class="pbox"><pre id="t9">엑셀 VBA 매크로가 오류가 나. 고쳐 줘.
 
-[오류 메시지] 〔뜬 문구와 번호를 그대로〕
-[멈춘 줄] 〔노랗게 표시된 줄〕
+[오류 메시지] <mark class="fill">〔뜬 문구와 번호를 그대로〕</mark>
+[멈춘 줄] <mark class="fill">〔노랗게 표시된 줄〕</mark>
 [전체 코드]
-〔붙여 넣기〕
+<mark class="fill">〔붙여 넣기〕</mark>
 
-[상황] 〔언제 나는지: 예) 파일이 20개를 넘으면 / 빈 시트가 있으면〕
+[상황] <mark class="fill">〔언제 나는지: 예) 파일이 20개를 넘으면 / 빈 시트가 있으면〕</mark>
 
 [조건]
 - 원인을 먼저 한 문장으로 말해 줘. 확실하지 않으면 가능한 원인을 순서대로.
@@ -347,9 +444,11 @@ A열 날짜, B열 거래처, C열 금액. 자료는 2행부터 아래로 계속 
   </details>
 </article><article class="pc" id="p10">
   <header><span class="no">10</span><div><h2>AI에게 검산시키기</h2><p class="when">수식이나 매크로를 받은 뒤, 쓰기 전에</p></div></header>
+  <div class="without"><b>「글자로 된 숫자, 날짜 형식」이 없으면</b>오류가 안 뜨는 실수는 시험에서도 빠질 수 있어요.<span class="see">자주 틀리는 곳 <a href="#w3">글자로 된 숫자를 못 봐요</a><a href="#w4">날짜를 글자로 다뤄요</a></span></div>
+  <p class="todo"><b>바꿀 곳 1군데</b> <span>수식과 매크로 중 하나만 남기기</span></p>
   <div class="pact"><button type="button" class="cpb" data-cp="t10" data-label="AI 문장 복사"><i class="ti ti-copy"></i> AI 문장 복사</button></div>
-  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것</summary>
-  <div class="pbox"><pre id="t10">방금 준 〔수식 / 매크로〕가 맞는지 내가 직접 확인하고 싶어.
+  <details class="pd"><summary>문장 보기 · 받은 뒤에 확인할 것 <i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
+  <div class="pbox"><pre id="t10">방금 준 <mark class="fill">〔수식 / 매크로〕</mark>가 맞는지 내가 직접 확인하고 싶어.
 
 1. 이게 틀린 결과를 낼 수 있는 경우를 다섯 가지 적어 줘.
    (빈칸, 글자로 된 숫자, 날짜 형식, 범위 끝, 중복 같은 것)
@@ -373,7 +472,7 @@ A열 날짜, B열 거래처, C열 금액. 자료는 2행부터 아래로 계속 
 <section class="ds-mkt-section is-left">
   <h2 class="ds-mkt-h2">AI가 자주 틀리는 다섯 군데</h2>
   <p class="ds-mkt-lead">틀려도 오류가 뜨지 않는 것들이에요. 그래서 확인이 필요해요.</p>
-  <div class="ds-feature-grid"><div class="ds-feature-card"><h3>내 엑셀에 없는 함수를 써요</h3><p>XLOOKUP, UNIQUE, FILTER, TEXTSPLIT 같은 함수는 엑셀 2019 이하에는 없어요. 버전을 먼저 말해 주세요.</p></div><div class="ds-feature-card"><h3>범위의 끝이 빠져요</h3><p>C2:C100처럼 끝을 정해 둔 수식은 101번째 줄부터 조용히 빼요. 자료가 늘어나는지 말해 주세요.</p></div><div class="ds-feature-card"><h3>글자로 된 숫자를 못 봐요</h3><p>「1,200」이 글자로 들어 있으면 더해지지 않아요. 오류도 뜨지 않아요.</p></div><div class="ds-feature-card"><h3>날짜를 글자로 다뤄요</h3><p>「2026.10.03」은 엑셀에서 날짜가 아닐 수 있어요. 날짜 조건을 건 수식이 아무것도 못 찾아요.</p></div><div class="ds-feature-card"><h3>모르는 것을 물어보지 않고 정해요</h3><p>말하지 않은 조건을 그럴듯하게 가정하고 넘어가요. 「확실하지 않으면 물어봐」를 꼭 붙이세요.</p></div></div>
+  <div class="ds-feature-grid"><div class="ds-feature-card" id="w1"><h3>내 엑셀에 없는 함수를 써요</h3><p>XLOOKUP, UNIQUE, FILTER, TEXTSPLIT 같은 함수는 엑셀 2019 이하에는 없어요. 버전을 먼저 말해 주세요.</p></div><div class="ds-feature-card" id="w2"><h3>범위의 끝이 빠져요</h3><p>C2:C100처럼 끝을 정해 둔 수식은 101번째 줄부터 조용히 빼요. 자료가 늘어나는지 말해 주세요.</p></div><div class="ds-feature-card" id="w3"><h3>글자로 된 숫자를 못 봐요</h3><p>「1,200」이 글자로 들어 있으면 더해지지 않아요. 오류도 뜨지 않아요.</p></div><div class="ds-feature-card" id="w4"><h3>날짜를 글자로 다뤄요</h3><p>「2026.10.03」은 엑셀에서 날짜가 아닐 수 있어요. 날짜 조건을 건 수식이 아무것도 못 찾아요.</p></div><div class="ds-feature-card" id="w5"><h3>모르는 것을 물어보지 않고 정해요</h3><p>말하지 않은 조건을 그럴듯하게 가정하고 넘어가요. 「확실하지 않으면 물어봐」를 꼭 붙이세요.</p></div></div>
 </section>
 
 <div class="ds-cta-band">
