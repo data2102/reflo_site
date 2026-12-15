@@ -44,6 +44,7 @@
 .search input::-webkit-search-cancel-button{cursor:pointer}
 .search input{flex:1;border:0;outline:none;font:inherit;font-size:var(--fs-subhead);background:none;color:var(--text-primary);min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.chips:empty{min-height:26px} #list:empty{min-height:100vh} /* 채워지기 전 자리 — 열 때 아래가 밀리지 않게 (12/15) */
 .chip{border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--radius-pill);padding:5px 12px;font:inherit;font-size:var(--fs-footnote);color:var(--text-secondary);cursor:pointer}
 .chip.on{background:var(--text-primary);border-color:var(--text-primary);color:var(--surface)}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px;font-size:var(--fs-footnote);color:var(--text-tertiary)}
@@ -75,7 +76,7 @@ mark{background:var(--warning-bg);color:inherit;border-radius:3px;padding:0 1px}
 .small-limits{margin-top:14px;padding:14px 18px;border-radius:var(--radius-lg);background:var(--surface-sunken);font-size:var(--fs-caption);color:var(--text-secondary);line-height:1.8}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:var(--z-toast);background:var(--text-primary);color:var(--surface);padding:11px 18px;border-radius:var(--radius-md);font-size:var(--fs-caption);box-shadow:var(--shadow-popover);opacity:0;pointer-events:none;transition:opacity var(--dur-base);max-width:92vw;text-align:center}
 .toast.on{opacity:1}
-@media(max-width:720px){.how3{grid-template-columns:1fr}.view{padding:16px 12px 20px}.bar{padding:12px}.gapadd{flex-direction:column}}
+@media(max-width:720px){.chips:empty{min-height:40px}.how3{grid-template-columns:1fr}.view{padding:16px 12px 20px}.bar{padding:12px}.gapadd{flex-direction:column}}
 @media(max-width:720px){.btn,.btn.sm,.chip{min-height:40px}}
 </style>
 </head>
@@ -102,7 +103,7 @@ mark{background:var(--warning-bg);color:inherit;border-radius:3px;padding:0 1px}
 <main class="tool">
   <div class="app">
     <div class="bar">
-      <span class="filepill" id="filePill"><i class="ti ti-flask"></i><span id="fileTxt"></span></span>
+      <span class="filepill" id="filePill"><i class="ti ti-flask"></i><span id="fileTxt">체험 중 · 예시 데이터 (아직 저장 안 함)</span></span>
       <span class="sp"></span>
       <button class="btn" id="btnOpen" data-track="answers_open"><i class="ti ti-folder-open"></i>파일 열기</button>
       <button class="btn pri" id="btnSave" data-track="answers_save"><i class="ti ti-device-floppy"></i><span id="saveTxt">내 PC에 저장</span></button>

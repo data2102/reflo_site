@@ -37,6 +37,7 @@
 .tabs button.on{color:var(--text-primary);border-bottom-color:var(--accent)}
 .tabs .n{display:inline-block;min-width:18px;margin-left:4px;padding:0 6px;border-radius:var(--radius-pill);background:var(--danger-bg);color:var(--danger-strong);font-size:12px;line-height:18px;text-align:center}
 .view{padding:20px 18px 24px}
+.view:empty{min-height:100vh} /* 채워지기 전 자리 — 열 때 아래가 밀리지 않게 (12/15) */
 .hide{display:none!important}
 .sec{margin:26px 0 10px;font-size:var(--fs-subhead);font-weight:var(--fw-bold);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .sec:first-child{margin-top:0}
