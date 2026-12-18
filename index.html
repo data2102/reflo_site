@@ -366,6 +366,16 @@ a.job:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   font: inherit; font-size: var(--fs-body); font-weight: var(--fw-medium); cursor: pointer; }
 #hs .hm-tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--accent); }
 #hs .hm-tabs button:hover { color: var(--text-primary); }
+/* 움직임 (reflo-motion 스킬 1·3·4·14절, 12/18): 탭은 누르는 순간 반응 · 판은 스프링으로 옆으로 넘김(아래 스크립트) · 동작 줄이기는 짧은 페이드.
+   알약 버튼 .ds-btn-pill 은 marketing.css(여백 본체 복사)에 이미 transform 0.12s transition이 있어 그대로 두고, 동작 줄이기 때 눌림 크기만 끈다. */
+#hs .hm-tabs button { transition: color var(--dur-fast) var(--ease-out), transform 100ms ease-out; }
+#hs .hm-tabs button:active { color: var(--text-primary); transform: scale(.95); }
+#hs .hm-panel { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  #hs .hm-tabs button:active, .ds-btn-pill:active { transform: none; }
+  #hs .hm-panel { will-change: auto; opacity: 0; transition: opacity .2s ease, visibility 0s linear .2s !important; }
+  #hs .hm-panel.on { opacity: 1; transition: opacity .2s ease, visibility 0s !important; }
+}
 #hs .hm-panels { display: grid; }
 #hs .hm-panel { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; visibility: hidden; }
 #hs .hm-panel.on { visibility: visible; }
@@ -619,7 +629,19 @@ run()})();
    움직임 줄이기를 켠 사람에게는 넘기지 않는다. */
 (function(){var r=document.getElementById('hs'),tabs=[].slice.call(r.querySelectorAll('[role=tab]')),ps=[].slice.call(r.querySelectorAll('.hm-panel')),
 open=document.getElementById('hsOpen'),key=['daily','trend','status'],i=0,timer,over=false,focus=false;
-function go(n){i=(n+3)%3;tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});ps.forEach(function(p,k){p.classList.toggle('on',k===i)});open.href='demo/'+key[i]+'.html'}
+/* 넘김: 스프링(감쇠비 1.0 · 응답 0.4초, reflo-motion 4절). 넘어가는 도중 다시 누르면 지금 위치 · 속도를 이어받는다(3절).
+   세 장이 고리처럼 이어져 있어 어느 탭을 눌러도 한 칸만 움직인다. 동작 줄이기를 켜면 미끄러지지 않고 CSS의 0.2초 페이드로 바뀐다(14절). */
+var rm=matchMedia('(prefers-reduced-motion: reduce)'),W=2*Math.PI/.4,pos=0,vel=0,goal=0,raf=0,last=0;
+function off(k){var o=(k-pos)%3;o=(o+4.5)%3-1.5;return o}
+function render(){ps.forEach(function(p,k){if(rm.matches){p.style.transform=p.style.visibility='';return}
+ var o=off(k),v=Math.abs(o)<.999;p.style.visibility=v?'visible':'hidden';p.style.transform=v&&Math.abs(o)>.0005?'translate3d('+(o*100).toFixed(3)+'%,0,0)':''})}
+function step(now){var dt=Math.max(0,Math.min((now-last)/1000,1/20)),n=Math.max(1,Math.ceil(dt*240)),h=dt/n;last=now;
+ for(var s=0;s<n;s++){vel+=(-W*W*(pos-goal)-2*W*vel)*h;pos+=vel*h}
+ if(Math.abs(pos-goal)<.0005&&Math.abs(vel)<.005){pos=goal;vel=0;raf=0}else raf=requestAnimationFrame(step);render()}
+function go(n){var j=(n%3+3)%3,d=(j-i+3)%3;if(d===2)d=-1;i=j;goal+=d;
+ tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});ps.forEach(function(p,k){p.classList.toggle('on',k===i)});open.href='demo/'+key[i]+'.html';
+ if(rm.matches){pos=goal;vel=0;if(raf){cancelAnimationFrame(raf);raf=0}render();return}
+ if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
 function pick(n){clearInterval(timer);go(n)}
 tabs.forEach(function(b,k){b.addEventListener('click',function(){pick(k)});
   b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pick(i+d);tabs[i].focus()}})});
